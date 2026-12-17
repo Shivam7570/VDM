@@ -149,6 +149,7 @@ export default function Footer() {
                     <p>© 2026 Vdigimarks. All Rights Reserved.</p>
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
+                        <Link to="/data-deletion" className="hover:text-gray-300 transition-colors">Data Deletion</Link>
                     </div>
                 </div>
 

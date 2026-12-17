@@ -1,0 +1,509 @@
+.dd-page {
+  --dd-navy: #0b1d33;
+  --dd-blue: #0a4a7a;
+  --dd-orange: #e8552d;
+  --dd-gold: #f2c14e;
+  --dd-ink: #1f2937;
+  --dd-muted: #5b6472;
+  --dd-line: #e5e7eb;
+  --dd-bg: #f5f7fa;
+  background: var(--dd-bg);
+  color: var(--dd-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+.dd-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 84px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dd-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--dd-navy);
+  text-decoration: none;
+}
+
+.dd-logo span {
+  color: var(--dd-orange);
+}
+
+.dd-header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.dd-header nav a {
+  color: var(--dd-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.dd-header nav a:hover {
+  color: var(--dd-orange);
+}
+
+.dd-header-btn {
+  background: var(--dd-navy);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.dd-header-btn:hover {
+  background: var(--dd-blue);
+}
+
+.dd-hero {
+  background: linear-gradient(135deg, var(--dd-navy), var(--dd-blue));
+  color: #fff;
+  padding: 36px 20px 48px;
+}
+
+.dd-breadcrumb,
+.dd-hero-content,
+.dd-section,
+.dd-info,
+.dd-form-section,
+.dd-support {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dd-breadcrumb {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+
+.dd-breadcrumb a {
+  color: var(--dd-gold);
+  text-decoration: none;
+}
+
+.dd-hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.dd-hero-text {
+  max-width: 640px;
+}
+
+.dd-small-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--dd-gold);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(242, 193, 78, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.dd-hero-text h1 {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: #fff;
+}
+
+.dd-hero-text p {
+  color: #d7e3f0;
+  margin: 0 0 24px;
+  font-size: 1rem;
+}
+
+.dd-primary-btn {
+  display: inline-block;
+  background: var(--dd-orange);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 10px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dd-primary-btn:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.dd-hero-icon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.dd-shield,
+.dd-trash {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.dd-section,
+.dd-info,
+.dd-form-section,
+.dd-support {
+  background: #fff;
+  border: 1px solid var(--dd-line);
+  border-radius: 14px;
+  margin-top: 24px;
+  padding: 28px 32px;
+}
+
+.dd-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.dd-section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fff5f2;
+  border: 1px solid #fed7cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.dd-section-content {
+  flex: 1;
+}
+
+.dd-section-content h2,
+.dd-info h2,
+.dd-form-heading h2,
+.dd-support-text h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--dd-navy);
+  margin: 0 0 14px;
+}
+
+.dd-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dd-steps b {
+  color: var(--dd-orange);
+  font-size: 1.2rem;
+}
+
+.dd-step {
+  flex: 1;
+  min-width: 170px;
+  background: var(--dd-bg);
+  border: 1px solid var(--dd-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dd-step span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--dd-orange);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dd-step p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--dd-ink);
+}
+
+.dd-note {
+  margin: 0;
+  color: var(--dd-muted);
+  font-size: 0.95rem;
+}
+
+.dd-list {
+  margin: 0;
+  padding-left: 22px;
+  list-style-type: disc;
+  color: var(--dd-ink);
+}
+
+.dd-list li {
+  margin: 6px 0;
+}
+
+.dd-info p {
+  margin: 0 0 14px;
+  color: var(--dd-ink);
+}
+
+.dd-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dd-navy);
+  margin: 18px 0 8px;
+}
+
+.dd-info ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  list-style-type: decimal;
+}
+
+.dd-info ol li {
+  margin: 6px 0;
+}
+
+.dd-text-link {
+  display: inline-block;
+  color: var(--dd-blue);
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 4px;
+}
+
+.dd-text-link:hover {
+  color: var(--dd-orange);
+  text-decoration: underline;
+}
+
+.dd-form-heading span {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--dd-orange);
+  margin-bottom: 6px;
+}
+
+.dd-form-heading p {
+  margin: 0 0 20px;
+  color: var(--dd-muted);
+}
+
+.dd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dd-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dd-navy);
+  margin-top: 6px;
+}
+
+.dd-form input,
+.dd-form select,
+.dd-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--dd-ink);
+  background: #fff;
+  font-family: inherit;
+}
+
+.dd-form input:focus,
+.dd-form select:focus,
+.dd-form textarea:focus {
+  outline: none;
+  border-color: var(--dd-blue);
+  box-shadow: 0 0 0 3px rgba(10, 74, 122, 0.12);
+}
+
+.dd-submit {
+  margin-top: 12px;
+  background: linear-gradient(135deg, var(--dd-navy), var(--dd-blue));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 22px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: opacity 0.2s ease;
+}
+
+.dd-submit:hover {
+  opacity: 0.94;
+}
+
+.dd-success {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.92rem;
+}
+
+.dd-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dd-support-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.dd-support-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.dd-support-text h2 {
+  margin-bottom: 4px;
+}
+
+.dd-support-text p {
+  margin: 0 0 6px;
+  color: var(--dd-muted);
+  font-size: 0.95rem;
+}
+
+.dd-support-text a {
+  color: var(--dd-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dd-support-btn {
+  background: var(--dd-navy);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.dd-support-btn:hover {
+  background: var(--dd-blue);
+}
+
+.dd-footer {
+  max-width: 1040px;
+  margin: 28px auto 0;
+  padding: 20px 20px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--dd-muted);
+  font-size: 0.88rem;
+}
+
+.dd-footer-logo {
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--dd-navy);
+  text-decoration: none;
+}
+
+.dd-footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.dd-footer-links a {
+  color: var(--dd-muted);
+  text-decoration: none;
+}
+
+.dd-footer-links a:hover {
+  color: var(--dd-orange);
+}
+
+.dd-footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .dd-header nav,
+  .dd-header-btn,
+  .dd-hero-icon {
+    display: none;
+  }
+
+  .dd-section,
+  .dd-info,
+  .dd-form-section,
+  .dd-support {
+    margin-left: 16px;
+    margin-right: 16px;
+    padding: 20px;
+  }
+
+  .dd-section {
+    flex-direction: column;
+  }
+
+  .dd-steps b {
+    display: none;
+  }
+}

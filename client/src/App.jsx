@@ -15,6 +15,7 @@ import GoldenCursor from './Component/GoldenCursor'
 import AISolution from './Component/AISolution'
 import ThreeDragonBackground from './Component/ThreeDragonBackground'
 import PrivacyPolicy from './Component/PrivacyPolicy'
+import DataDeletion from './Component/DataDeletion'
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
           <Route path="/service" element={<Serivice2 />} />
           <Route path="/ai-solution" element={<AISolution />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/data-deletion" element={<DataDeletion />} />
         </Routes>
         <Footer />
       </div>

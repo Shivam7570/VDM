@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Service2H() {
     return (
-        <div className="w-full bg-[#070b14] text-white py-17 pb-0 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="w-full bg-black/35 text-white py-17 pb-0 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             {/* Background network dots/lines effect */}
             <div className="absolute inset-0 opacity-30 pointer-events-none bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:24px_24px]"></div>
 

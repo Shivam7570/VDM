@@ -6,7 +6,7 @@ import { useAudit } from "../../context/AuditContext";
 export default function BlogS3() {
     const { openAuditModal } = useAudit();
     return (
-        <section className="bg-[#080d19] py-1 px-1 sm:px-6 lg:px-12 font-sans">
+        <section className="bg-black/45 py-1 px-1 sm:px-6 lg:px-12 font-sans">
             <div className="max-w-6xl mx-auto">
                 <div className="relative bg-[#111726]/80 rounded-2xl p-6 sm:p-8 lg:p-10 border border-amber-500/20 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 overflow-hidden">
                     {/* Subtle Golden Glow Overlay */}

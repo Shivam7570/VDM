@@ -153,7 +153,7 @@ export default function HomeS() {
     ];
 
     return (
-        <div className="min-h-screen text-white font-sans overflow-x-hidden relative bg-[#030712]">
+        <div className="min-h-screen text-white font-sans overflow-x-hidden relative bg-transparent">
 
             {/* INTRO SPLASH SCREEN POPUP */}
             {showSplash && (
@@ -371,11 +371,11 @@ export default function HomeS() {
                 }
             `}</style>
 
-            {/* MAIN BACKGROUND LAYER */}
-            <div className="absolute inset-0 real-animated-bg z-0" />
+            {/* MAIN BACKGROUND LAYER (Transparent so global Black 3D Hawk/Dragon shows through) */}
+            <div className="absolute inset-0 bg-black/20 pointer-events-none z-0" />
 
-            {/* GLOW OVERLAY */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#00b4d8]/40 via-transparent to-transparent blur-[120px] pointer-events-none z-0" />
+            {/* SUBTLE AMBIENT VIOLET/DARK GLOW OVERLAY */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[520px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent blur-[120px] pointer-events-none z-0" />
 
             {/* HERO SECTION */}
             <section className="relative pt-20 sm:pt-24 lg:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto flex items-start z-10 overflow-x-hidden">
@@ -385,9 +385,9 @@ export default function HomeS() {
                     <div className="lg:col-span-7 space-y-5 sm:space-y-6">
 
                         {/* BRAND MARQUEE BADGE */}
-                        <div className="inline-flex mt-0 items-center w-full max-w-[calc(100vw-2rem)] sm:max-w-md overflow-hidden bg-[#0a1622]/80 backdrop-blur-md border border-amber-500/30 rounded-full px-0 py-2.5 shadow-lg relative">
-                            <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#0a1622] to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#0a1622] to-transparent z-10 pointer-events-none" />
+                        <div className="inline-flex mt-0 items-center w-full max-w-[calc(100vw-2rem)] sm:max-w-md overflow-hidden bg-white/[0.04] backdrop-blur-md border border-amber-500/30 rounded-full px-0 py-2.5 shadow-lg relative">
+                            <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-black/70 to-transparent z-10 pointer-events-none" />
+                            <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-black/70 to-transparent z-10 pointer-events-none" />
 
                             <div className="animate-marquee flex items-center gap-6">
                                 {[...brands, ...brands].map((brand, i) => (
@@ -436,7 +436,7 @@ export default function HomeS() {
 
                     {/* Right Column: Key Stats Card */}
                     <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                        <div className="card-emerge-animation bg-[#030712]/80 backdrop-blur-xl border border-slate-700/60 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-[0_20px_50px_rgba(0,0,0,0.5)] space-y-6 transform-gpu">
+                        <div className="card-emerge-animation bg-white/[0.04] backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-6 transform-gpu">
 
                             <div className="flex items-center space-x-4">
                                 <div className="p-3.5 rounded-2xl bg-[#d94834]/20 text-[#f97316]">
@@ -489,21 +489,21 @@ export default function HomeS() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                     {/* CARD 1: Real Estate Marketing */}
-                    <div className="bg-white text-stone-900 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group">
+                    <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
                         <div>
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                                 <div className="sm:col-span-7 space-y-4">
                                     <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-red-50 text-[#d94834]">
+                                        <div className="p-3 rounded-2xl bg-red-500/15 text-[#f97316]">
                                             <Building2 size={32} />
                                         </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">
+                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                                             Real Estate <br />
                                             Marketing
                                         </h2>
                                     </div>
 
-                                    <p className="text-stone-600 text-sm leading-relaxed">
+                                    <p className="text-stone-300 text-sm leading-relaxed">
                                         End-to-end marketing solutions to generate high-quality leads and build strong brand presence for real estate businesses.
                                     </p>
 
@@ -525,74 +525,74 @@ export default function HomeS() {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-stone-200 grid grid-cols-5 gap-2 text-center">
+                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-red-50 text-[#d94834]">
+                                    <div className="p-2.5 rounded-full bg-red-500/15 text-[#f97316]">
                                         <Users size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Lead Gen</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Lead Gen</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-red-50 text-[#d94834]">
+                                    <div className="p-2.5 rounded-full bg-red-500/15 text-[#f97316]">
                                         <Megaphone size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Promotion</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Promotion</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-red-50 text-[#d94834]">
+                                    <div className="p-2.5 rounded-full bg-red-500/15 text-[#f97316]">
                                         <Building2 size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Branding</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Branding</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-red-50 text-[#d94834]">
+                                    <div className="p-2.5 rounded-full bg-red-500/15 text-[#f97316]">
                                         <Share2 size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Socials</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Socials</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-red-50 text-[#d94834]">
+                                    <div className="p-2.5 rounded-full bg-red-500/15 text-[#f97316]">
                                         <Globe size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Web Pages</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Web Pages</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* CARD 2: Marketplace Marketing */}
-                    <div className="bg-white text-stone-900 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group">
+                    <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
                         <div>
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                                 <div className="sm:col-span-7 space-y-4">
                                     <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-blue-50 text-[#0f172a]">
+                                        <div className="p-3 rounded-2xl bg-sky-500/15 text-sky-400">
                                             <ShoppingBag size={32} />
                                         </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">
+                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                                             Marketplace <br />
                                             Marketing
                                         </h2>
                                     </div>
 
-                                    <p className="text-stone-600 text-sm leading-relaxed">
+                                    <p className="text-stone-300 text-sm leading-relaxed">
                                         Scale your marketplace business with our expertise across leading global and quick commerce platforms.
                                     </p>
 
                                     <a
                                         href="/services/marketplace"
-                                        className="inline-flex items-center space-x-2 bg-[#0f172a] hover:bg-[#1e293b] text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
+                                        className="inline-flex items-center space-x-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
                                     >
                                         <span>Explore Marketplace Services</span>
                                         <ArrowRight size={16} />
                                     </a>
                                 </div>
 
-                                <div className="sm:col-span-5 h-98 w-full sm:h-full min-h-[190px] rounded-2xl flex items-center justify-center p-2 relative bg-stone-50 overflow-hidden">
+                                <div className="sm:col-span-5 h-98 w-full sm:h-full min-h-[190px] rounded-2xl flex items-center justify-center p-2 relative bg-white/5 border border-white/10 overflow-hidden">
                                     <img
                                         src={vdmraket}
                                         alt="Marketplace Shopping App"
@@ -601,36 +601,36 @@ export default function HomeS() {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-stone-200 grid grid-cols-4 gap-4 items-center justify-items-center opacity-80">
-                                <span className="font-extrabold text-stone-800 text-lg tracking-tight">amazon</span>
-                                <span className="font-bold text-blue-600 text-lg tracking-tight">Walmart<span className="text-yellow-500">*</span></span>
-                                <span className="font-bold text-blue-500 text-lg italic">Flipkart</span>
-                                <span className="font-bold text-orange-500 text-lg tracking-tight">ebay</span>
+                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-4 gap-4 items-center justify-items-center opacity-90">
+                                <span className="font-extrabold text-stone-100 text-lg tracking-tight">amazon</span>
+                                <span className="font-bold text-blue-400 text-lg tracking-tight">Walmart<span className="text-yellow-400">*</span></span>
+                                <span className="font-bold text-sky-400 text-lg italic">Flipkart</span>
+                                <span className="font-bold text-orange-400 text-lg tracking-tight">ebay</span>
 
-                                <span className="font-semibold text-orange-600 text-base">Etsy</span>
-                                <span className="font-bold text-stone-900 text-sm flex items-center gap-1">♪ TikTok</span>
-                                <span className="font-extrabold text-orange-500 text-xs tracking-tighter">TEMU</span>
-                                <span className="font-bold text-emerald-600 text-xs tracking-tight">⚡ Quick Commerce</span>
+                                <span className="font-semibold text-orange-400 text-base">Etsy</span>
+                                <span className="font-bold text-white text-sm flex items-center gap-1">♪ TikTok</span>
+                                <span className="font-extrabold text-orange-400 text-xs tracking-tighter">TEMU</span>
+                                <span className="font-bold text-emerald-400 text-xs tracking-tight">⚡ Quick Commerce</span>
                             </div>
                         </div>
                     </div>
 
                     {/* CARD 3: Paid Ads & Performance Marketing */}
-                    <div className="bg-white text-stone-900 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group">
+                    <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
                         <div>
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                                 <div className="sm:col-span-7 space-y-4">
                                     <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-amber-50 text-amber-600">
+                                        <div className="p-3 rounded-2xl bg-amber-500/15 text-amber-400">
                                             <BarChart3 size={32} />
                                         </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">
+                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                                             Paid Ads & <br />
                                             Performance
                                         </h2>
                                     </div>
 
-                                    <p className="text-stone-600 text-sm leading-relaxed">
+                                    <p className="text-stone-300 text-sm leading-relaxed">
                                         Maximize your ROI with targeted ad campaigns on Meta, Google, and TikTok that turn clicks into loyal clients.
                                     </p>
 
@@ -652,61 +652,61 @@ export default function HomeS() {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-stone-200 grid grid-cols-5 gap-2 text-center">
+                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-amber-50 text-amber-600">
+                                    <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <Target size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Meta Ads</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Meta Ads</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-amber-50 text-amber-600">
+                                    <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <MousePointerClick size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Google Ads</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Google Ads</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-amber-50 text-amber-600">
+                                    <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <TrendingUp size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">ROAS Scaling</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">ROAS Scaling</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-amber-50 text-amber-600">
+                                    <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <BarChart3 size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">A/B Testing</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">A/B Testing</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-amber-50 text-amber-600">
+                                    <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <Layers size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Funnel Ads</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Funnel Ads</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* CARD 4: Branding, Web & Tech Development */}
-                    <div className="bg-white text-stone-900 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group">
+                    <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
                         <div>
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                                 <div className="sm:col-span-7 space-y-4">
                                     <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600">
+                                        <div className="p-3 rounded-2xl bg-indigo-500/15 text-indigo-400">
                                             <Code size={32} />
                                         </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">
+                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                                             Branding & <br />
                                             Web Development
                                         </h2>
                                     </div>
 
-                                    <p className="text-stone-600 text-sm leading-relaxed">
+                                    <p className="text-stone-300 text-sm leading-relaxed">
                                         High-converting websites, web apps, and modern visual identities built to give your brand a superior digital presence.
                                     </p>
 
@@ -728,40 +728,40 @@ export default function HomeS() {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-stone-200 grid grid-cols-5 gap-2 text-center">
+                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-indigo-50 text-indigo-600">
+                                    <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Code size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Web Apps</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Web Apps</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-indigo-50 text-indigo-600">
+                                    <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Palette size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">UI/UX Design</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">UI/UX Design</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-indigo-50 text-indigo-600">
+                                    <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Globe size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">SEO Build</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">SEO Build</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-indigo-50 text-indigo-600">
+                                    <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Smartphone size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Responsive</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Responsive</span>
                                 </div>
 
                                 <div className="flex flex-col items-center space-y-1.5">
-                                    <div className="p-2.5 rounded-full bg-indigo-50 text-indigo-600">
+                                    <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Sparkles size={18} />
                                     </div>
-                                    <span className="text-[11px] font-bold text-stone-700 leading-tight">Branding</span>
+                                    <span className="text-[11px] font-bold text-stone-200 leading-tight">Branding</span>
                                 </div>
                             </div>
                         </div>

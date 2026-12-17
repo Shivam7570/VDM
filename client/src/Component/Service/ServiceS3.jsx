@@ -134,7 +134,7 @@ export default function ServicesS3() {
     };
 
     return (
-        <section className="w-full bg-[#030712] py-12 px-4 sm:px-6 lg:px-12 font-sans text-white">
+        <section className="w-full bg-black/40 py-12 px-4 sm:px-6 lg:px-12 font-sans text-white">
             <div className="max-w-7xl mx-auto space-y-8">
 
                 {/* Section Header */}

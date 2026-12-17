@@ -3,7 +3,7 @@ import { ArrowRight, Rocket } from 'lucide-react';
 
 export default function ReadyToGrowSection() {
     return (
-        <div className="w-full bg-[#070b14] sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+        <div className="w-full bg-black/40 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
             {/* Background network dots/lines effect */}
             <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:20px_20px]"></div>
 

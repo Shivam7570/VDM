@@ -82,7 +82,7 @@ export default function CompactCaseStudiesHero() {
     ];
 
     return (
-        <div className="w-full bg-[#030712] text-white font-sans overflow-hidden relative">
+        <div className="w-full bg-black/35 text-white font-sans overflow-hidden relative">
 
             {/* --- ANIMATED BACKGROUND LIGHTS --- */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">

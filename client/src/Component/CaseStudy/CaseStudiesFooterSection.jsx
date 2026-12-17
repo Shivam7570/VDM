@@ -56,7 +56,7 @@ export default function CaseStudiesFooterSection() {
     ];
 
     return (
-        <section className="w-full bg-[#030712] text-white font-sans py-6 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <section className="w-full bg-black/45 text-white font-sans py-6 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             <div className="max-w-7xl mx-auto space-y-6">
 
                 {/* --- 1. OUR IMPACT AT A GLANCE BAR --- */}

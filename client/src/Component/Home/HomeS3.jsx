@@ -43,7 +43,7 @@ export default function HomeS3() {
     ];
 
     return (
-        <section className="bg-white py-16 px-4 sm:px-6 lg:px-12 font-sans">
+        <section className="bg-black/35 py-16 px-4 sm:px-6 lg:px-12 font-sans">
             <div className="max-w-7xl mx-auto text-center">
                 {/* Subtitle */}
                 <p className="text-red-500 font-bold text-xs sm:text-sm tracking-widest uppercase mb-2">
@@ -51,7 +51,7 @@ export default function HomeS3() {
                 </p>
 
                 {/* Main Heading */}
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-3">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
                     Marketing That Delivers
                 </h2>
 
@@ -59,7 +59,7 @@ export default function HomeS3() {
                 <div className="w-12 h-1 bg-red-500 mx-auto rounded-full mb-6" />
 
                 {/* Description */}
-                <p className="text-stone-500 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-16">
+                <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-16">
                     We focus on what matters most – measurable growth. Our strategies are built to
                     increase visibility, generate qualified leads, and maximize sales & ROI.
                 </p>
@@ -73,18 +73,18 @@ export default function HomeS3() {
                                 key={index}
                                 className="flex flex-col items-center text-center group"
                             >
-                                {/* Icon Container with Soft Shadow */}
-                                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.08)] flex items-center justify-center mb-6 border border-stone-100 group-hover:-translate-y-1 transition-transform duration-300">
+                                {/* Icon Container with Transparent Glass */}
+                                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white/[0.04] backdrop-blur-md rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center justify-center mb-6 border border-white/15 group-hover:border-red-500/40 group-hover:-translate-y-1 transition-all duration-300">
                                     <IconComponent className="w-9 h-9 text-red-500 stroke-[1.5]" />
                                 </div>
 
                                 {/* Title */}
-                                <h3 className="text-base sm:text-lg font-bold text-stone-900 leading-snug mb-2 px-1">
+                                <h3 className="text-base sm:text-lg font-bold text-white leading-snug mb-2 px-1">
                                     {item.title}
                                 </h3>
 
                                 {/* Description */}
-                                <p className="text-stone-500 text-xs leading-relaxed px-2">
+                                <p className="text-stone-400 text-xs leading-relaxed px-2">
                                     {item.description}
                                 </p>
                             </div>

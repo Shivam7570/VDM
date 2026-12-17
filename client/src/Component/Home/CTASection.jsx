@@ -6,7 +6,7 @@ import { useAudit } from '../../context/AuditContext';
 export default function CTASection() {
     const { openAuditModal } = useAudit();
     return (
-        <section className="w-full bg-[#050B14] text-white py-12 px-6 md:px-12 relative overflow-hidden font-sans border-t border-b border-white/5">
+        <section className="w-full bg-black/40 text-white py-12 px-6 md:px-12 relative overflow-hidden font-sans border-t border-b border-white/5">
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
 
                 {/* Left Side: Headline & Buttons */}

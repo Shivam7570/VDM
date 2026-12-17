@@ -16,7 +16,7 @@ import aboutHero from '../../assets/AboutHero.png'
 export default function HomeAS() {
     const { openAuditModal } = useAudit();
     return (
-        <section className="relative bg-[#070b14] text-white pt-6 pb-16 px-4 sm:px-6 lg:px-12 overflow-hidden font-sans">
+        <section className="relative bg-black/35 text-white pt-6 pb-16 px-4 sm:px-6 lg:px-12 overflow-hidden font-sans">
             {/* Top Breadcrumb Navigation */}
             <div className="max-w-7xl mx-auto mb-8 text-xs text-stone-400 flex items-center gap-1.5">
                 <span className="hover:text-white cursor-pointer transition-colors">Home</span>

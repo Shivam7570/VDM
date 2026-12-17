@@ -36,7 +36,7 @@ export default function HomeS2() {
     ];
 
     return (
-        <section className="relative bg-[#0c0d10] text-white flex items-center justify-center px-6 py-8 md:py-12 overflow-visible">
+        <section className="relative bg-black/30 text-white flex items-center justify-center px-6 py-8 md:py-12 overflow-visible">
 
             {/* Background Glow Effect */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
@@ -88,7 +88,7 @@ export default function HomeS2() {
 
                         {/* Main Expanding Card / Button Container */}
                         <div
-                            className={`border border-amber-500/30 bg-[#120e05]/95 backdrop-blur-xl transition-all duration-300 ease-out cursor-pointer ${isHovered
+                            className={`border border-amber-500/30 bg-white/[0.04] backdrop-blur-xl transition-all duration-300 ease-out cursor-pointer ${isHovered
                                 ? 'absolute z-20 w-[310px] sm:w-[350px] h-[370px] rounded-2xl p-4 shadow-2xl shadow-amber-500/20'
                                 : 'relative z-20 w-[210px] h-[50px] rounded-full p-2 shadow-lg shadow-amber-500/10'
                                 }`}
@@ -159,7 +159,7 @@ export default function HomeS2() {
                 <div className="lg:col-span-4 space-y-3 relative z-10">
 
                     {/* Stat Card 1 */}
-                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 flex items-center gap-3 backdrop-blur-sm">
+                    <div className="p-3 rounded-xl bg-transparent border border-amber-500/20 flex items-center gap-3 backdrop-blur-sm">
                         <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
                             <TrendingUp className="w-4 h-4" />
                         </div>
@@ -170,7 +170,7 @@ export default function HomeS2() {
                     </div>
 
                     {/* Stat Card 2 */}
-                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 flex items-center gap-3 backdrop-blur-sm">
+                    <div className="p-3 rounded-xl bg-transparent border border-amber-500/20 flex items-center gap-3 backdrop-blur-sm">
                         <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
                             <Zap className="w-4 h-4" />
                         </div>
@@ -181,7 +181,7 @@ export default function HomeS2() {
                     </div>
 
                     {/* Stat Card 3 */}
-                    <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 flex items-center gap-3 backdrop-blur-sm">
+                    <div className="p-3 rounded-xl bg-transparent border border-amber-500/20 flex items-center gap-3 backdrop-blur-sm">
                         <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
                             <ShieldCheck className="w-4 h-4" />
                         </div>

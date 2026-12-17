@@ -316,7 +316,7 @@ export default function GrowthAndCaseStudies() {
     };
 
     return (
-        <section className="bg-slate-950 py-20 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto font-sans overflow-hidden text-white">
+        <section className="bg-black/35 py-20 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto font-sans overflow-hidden text-white">
             <div className="text-center mb-14 space-y-2">
                 <span className="text-xs font-extrabold tracking-widest text-red-500 uppercase">
                     CASE STUDIES
@@ -346,19 +346,19 @@ export default function GrowthAndCaseStudies() {
                                 filter: style.filter
                             }}
                             transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
-                            className="absolute w-[340px] sm:w-[420px] h-[400px] rounded-2xl overflow-hidden shadow-2xl border border-white/15 cursor-pointer flex select-none bg-stone-900/90 backdrop-blur-lg"
+                            className="absolute w-[340px] sm:w-[420px] h-[400px] rounded-2xl overflow-hidden shadow-2xl border border-white/20 cursor-pointer flex select-none bg-white/[0.04] backdrop-blur-md"
                             style={{ transformStyle: "preserve-3d" }}
                         >
                             <img
                                 src={item.bgImage}
                                 alt={item.title}
-                                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                                className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
                             />
 
-                            <div className={`absolute inset-0 bg-gradient-to-b ${item.overlay}`} />
+                            <div className="absolute inset-0 bg-black/35" />
 
                             {/* Side Bar */}
-                            <div className="relative z-20 w-14 border-r border-white/10 bg-black/50 backdrop-blur-md flex flex-col items-center justify-between py-6 shrink-0">
+                            <div className="relative z-20 w-14 border-r border-white/15 bg-black/25 backdrop-blur-md flex flex-col items-center justify-between py-6 shrink-0">
                                 <div className={`w-8 h-8 rounded-lg ${item.iconBg} flex items-center justify-center text-white border border-white/20 shadow-md`}>
                                     <CardIcon size={16} />
                                 </div>

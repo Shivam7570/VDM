@@ -89,7 +89,7 @@ export default function RequestAudit() {
     ];
 
     return (
-        <div className="min-h-screen bg-[#070b12] text-white pt-24 pb-16 px-4 sm:px-6 lg:px-12 relative overflow-hidden font-sans">
+        <div className="min-h-screen bg-black/35 text-white pt-24 pb-16 px-4 sm:px-6 lg:px-12 relative overflow-hidden font-sans">
             {/* Background Glows */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent blur-3xl pointer-events-none" />
             <div className="absolute top-1/3 -left-32 w-96 h-96 bg-amber-600/10 rounded-full blur-[120px] pointer-events-none" />

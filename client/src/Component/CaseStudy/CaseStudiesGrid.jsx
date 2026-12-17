@@ -257,7 +257,7 @@ export default function CombinedCaseStudies() {
         : rawData.filter((s) => s.categories.includes(currentActive));
 
     return (
-        <div className="min-h-screen bg-[#070c18] p-4 sm:p-8">
+        <div className="min-h-screen bg-black/40 p-4 sm:p-8">
             <div className="max-w-5xl mx-auto space-y-6">
 
                 {/* --- MASTER TOGGLE SWITCH BUTTON (Marketing vs IT Company) --- */}

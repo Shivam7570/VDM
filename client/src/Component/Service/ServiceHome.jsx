@@ -17,7 +17,7 @@ export default function HeroSection() {
     ];
 
     return (
-        <section className="relative w-full min-h-screen lg:h-screen bg-[#070b14] text-white flex items-center justify-center py-16 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden font-sans">
+        <section className="relative w-full min-h-screen lg:h-screen bg-black/35 text-white flex items-center justify-center py-16 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden font-sans">
             {/* Background Image Layer */}
             <div
                 className="absolute inset-0 z-0 bg-cover bg-center lg:bg-right opacity-20 lg:opacity-30 pointer-events-none"

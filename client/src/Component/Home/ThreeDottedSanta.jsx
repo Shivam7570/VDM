@@ -522,7 +522,7 @@ const ThreeDottedSanta = () => {
             cv.height = Math.max(1, Math.floor(ch * d));
             ctx.setTransform(d, 0, 0, d, 0, 0);
             sc = Math.min(cw / (W + 76), ch / (H + 36));
-            dotScale = Math.max(sc, 0.62);
+            dotScale = Math.max(sc, 0.66);
         };
 
         resize();

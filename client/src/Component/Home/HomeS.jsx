@@ -37,6 +37,9 @@ import ChristmasHeroDecor, {
 
 export default function HomeS() {
     const { openAuditModal } = useAudit();
+    const [isDesktop, setIsDesktop] = useState(() =>
+        typeof window !== "undefined" ? window.innerWidth >= 1024 : true
+    );
     // SPLASH SCREEN STATE
     const [showSplash, setShowSplash] = useState(true);
     const [splashFading, setSplashFading] = useState(false);
@@ -60,6 +63,19 @@ export default function HomeS() {
     const [leads, setLeads] = useState(0);
     const [roasMin, setRoasMin] = useState(0);
     const [roasMax, setRoasMax] = useState(0);
+
+    // TRACK DESKTOP VS PHONE VIEWPORT FOR SINGLE-INSTANCE BHANGRA SANTA
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const mql = window.matchMedia("(min-width: 1024px)");
+        const onChange = (e) => setIsDesktop(e.matches);
+        if (mql.addEventListener) {
+            mql.addEventListener("change", onChange);
+            return () => mql.removeEventListener("change", onChange);
+        }
+        mql.addListener(onChange);
+        return () => mql.removeListener(onChange);
+    }, []);
 
     // HANDLE INTRO SPLASH SCREEN
     useEffect(() => {
@@ -448,11 +464,16 @@ export default function HomeS() {
                             </button>
                         </div>
 
-                        {/* Phone Showcase Stage: Clear window for Three.js Hanging Sphere & Festive 3D Gifts */}
+                        {/* Phone Showcase Stage: Clear window for Hanging Sphere + Interactive Bhangra Santa on right */}
                         <div
-                            aria-hidden="true"
-                            className="lg:hidden relative h-[195px] sm:h-[235px] w-full pointer-events-none select-none"
-                        />
+                            className="lg:hidden relative h-[215px] sm:h-[245px] w-full pointer-events-none select-none"
+                        >
+                            {!isDesktop && (
+                                <div className="pointer-events-auto absolute -right-2 -top-2 bottom-0 w-[49%] sm:w-[44%] z-20">
+                                    <ThreeDottedSanta />
+                                </div>
+                            )}
+                        </div>
                     </div>
 
                     {/* Right Column: Key Stats Card (2x2 Grid on Phone, 1-Col Stack + Dotted Dancing Santa on Laptop/Desktop) */}
@@ -460,9 +481,11 @@ export default function HomeS() {
                         <div className="card-emerge-animation relative bg-black/55 lg:bg-white/[0.04] backdrop-blur-md border border-amber-500/25 lg:border-white/20 rounded-2xl lg:rounded-3xl w-full max-w-md lg:max-w-[420px] xl:max-w-[465px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] grid grid-cols-2 lg:grid-cols-1 lg:p-6 xl:p-8 lg:space-y-5 xl:space-y-6 overflow-hidden transform-gpu">
 
                             {/* Interactive 3D Dotted Smiling Santa inside right side of Stats Card */}
-                            <div className="hidden lg:block absolute right-1 top-2 bottom-2 w-[47%] z-20">
-                                <ThreeDottedSanta />
-                            </div>
+                            {isDesktop && (
+                                <div className="hidden lg:block absolute right-1 top-2 bottom-2 w-[47%] z-20">
+                                    <ThreeDottedSanta />
+                                </div>
+                            )}
 
                             <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0 border-r border-b lg:border-r-0 lg:border-b-0 border-white/10">
                                 <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">

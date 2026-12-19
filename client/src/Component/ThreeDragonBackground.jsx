@@ -25,10 +25,12 @@ function smoothstep(edge0, edge1, x) {
 export default function ThreeDragonBackground() {
   const mountRef = useRef(null);
   const scrollTargetRef = useRef(0);
+  const isHomeRef = useRef(true);
   const location = useLocation();
 
   // Recalculate scroll progress when navigating between pages
   useEffect(() => {
+    isHomeRef.current = location.pathname === '/';
     const maxScroll = Math.max(
       1,
       document.documentElement.scrollHeight - window.innerHeight
@@ -536,6 +538,7 @@ export default function ThreeDragonBackground() {
     const dSize = new Float32Array(DN);
     const dAlpha = new Float32Array(DN);
     const dPhase = new Float32Array(DN);
+    const dSphereKeep = new Float32Array(DN);
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     const SPHERE_RADIUS = 5.3;
@@ -564,6 +567,7 @@ export default function ThreeDragonBackground() {
       dSize[i] = p.size;
       dAlpha[i] = p.alpha;
       dPhase[i] = rand() * TAU;
+      dSphereKeep[i] = rand() < 0.05 ? 0.0 : 1.0;
     });
     P.length = 0;
 
@@ -614,6 +618,10 @@ export default function ThreeDragonBackground() {
     hawkGeo.setAttribute('aSize', new THREE.BufferAttribute(dSize, 1));
     hawkGeo.setAttribute('aAlpha', new THREE.BufferAttribute(dAlpha, 1));
     hawkGeo.setAttribute('aPhase', new THREE.BufferAttribute(dPhase, 1));
+    hawkGeo.setAttribute(
+      'aSphereKeep',
+      new THREE.BufferAttribute(dSphereKeep, 1)
+    );
 
     const hawkMat = track(
       new THREE.ShaderMaterial({
@@ -621,33 +629,41 @@ export default function ThreeDragonBackground() {
           uTime: { value: 0 },
           uPR: { value: pr },
           uScroll: { value: 0 },
+          uDotScale: { value: isMobile ? 1.55 : 1.0 },
         },
         vertexShader: /* glsl */ `
           uniform float uTime;
           uniform float uPR;
           uniform float uScroll;
+          uniform float uDotScale;
           attribute float aSize;
           attribute float aAlpha;
           attribute float aPhase;
+          attribute float aSphereKeep;
           attribute vec3 aColor;
           varying vec3 vColor;
           varying float vAlpha;
           void main() {
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             gl_Position = projectionMatrix * mv;
-            float sphereSize = 0.20;
-            float hawkSize = aSize * 0.44;
+            float circleMask = mix(aSphereKeep, 1.0, smoothstep(0.05, 0.35, uScroll));
+            float sphereSize = 0.13 * uDotScale;
+            float hawkSize = aSize * 0.44 * uDotScale;
             float finalSize = mix(sphereSize, hawkSize, uScroll);
-            gl_PointSize = max(1.1 * uPR, finalSize * uPR * (205.0 / max(-mv.z, 0.1)));
+            float minPointSize = mix(0.95 * uPR, 1.5 * uPR, uScroll);
+            gl_PointSize = circleMask > 0.01
+              ? max(minPointSize, finalSize * uPR * (205.0 / max(-mv.z, 0.1)))
+              : 0.0;
             vColor = aColor;
             float shimmer = 0.92 + 0.08 * sin(uTime * 2.2 + aPhase);
-            vAlpha = aAlpha * shimmer;
+            vAlpha = aAlpha * shimmer * circleMask;
           }
         `,
         fragmentShader: /* glsl */ `
           varying vec3 vColor;
           varying float vAlpha;
           void main() {
+            if (vAlpha < 0.01) discard;
             vec2 uv = gl_PointCoord - 0.5;
             float d = length(uv);
             if (d > 0.5) discard;
@@ -664,6 +680,72 @@ export default function ThreeDragonBackground() {
     const hawkPoints = new THREE.Points(hawkGeo, hawkMat);
     hawkPoints.frustumCulled = false;
     scene.add(hawkPoints);
+
+    // 3B. Violet & Silver-White Ornament Crown Cap, Loop Ring & Hanging Chain matching Sphere Dots
+    const ornamentAmbient = new THREE.AmbientLight(0xf3e8ff, 1.25);
+    scene.add(ornamentAmbient);
+    const ornamentLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    ornamentLight.position.set(-4, 8, 10);
+    scene.add(ornamentLight);
+
+    const violetChainMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xa855f7,
+        emissive: 0x581c87,
+        emissiveIntensity: 0.55,
+        metalness: 0.85,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 1,
+      })
+    );
+    const silverChainMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xf1f5f9,
+        emissive: 0xc084fc,
+        emissiveIntensity: 0.28,
+        metalness: 0.88,
+        roughness: 0.18,
+        transparent: true,
+        opacity: 1,
+      })
+    );
+
+    const ornamentCapGroup = new THREE.Group();
+    ornamentCapGroup.position.set(0, 5.42, -1.0);
+    hawkPoints.add(ornamentCapGroup);
+
+    const capBaseMesh = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.46, 0.56, 0.52, 24)),
+      violetChainMat
+    );
+    ornamentCapGroup.add(capBaseMesh);
+
+    const capRimMesh = new THREE.Mesh(
+      track(new THREE.TorusGeometry(0.52, 0.045, 10, 24)),
+      silverChainMat
+    );
+    capRimMesh.rotation.x = Math.PI / 2;
+    capRimMesh.position.y = -0.24;
+    ornamentCapGroup.add(capRimMesh);
+
+    const capLoopMesh = new THREE.Mesh(
+      track(new THREE.TorusGeometry(0.2, 0.045, 12, 24)),
+      silverChainMat
+    );
+    capLoopMesh.position.y = 0.42;
+    ornamentCapGroup.add(capLoopMesh);
+
+    const chainLinkGeo = track(new THREE.TorusGeometry(0.08, 0.026, 8, 16));
+    for (let i = 0; i < 54; i++) {
+      const link = new THREE.Mesh(
+        chainLinkGeo,
+        i % 2 === 0 ? violetChainMat : silverChainMat
+      );
+      link.position.y = 0.65 + i * 0.18;
+      link.rotation.y = (i % 2) * (Math.PI / 2);
+      ornamentCapGroup.add(link);
+    }
 
     // 4. Subtle Background Starfield
     const starCount = Math.floor(900 * Q);
@@ -705,6 +787,7 @@ export default function ThreeDragonBackground() {
     const mouse = { x: 0, y: 0 };
     const orbit = { yaw: 0, pitch: 0 };
     let smoothScroll = 0;
+    let isPortrait = width < height;
 
     const onScroll = () => {
       const maxScroll = Math.max(
@@ -729,10 +812,15 @@ export default function ThreeDragonBackground() {
       const h = mount.clientHeight || window.innerHeight;
       if (!w || !h) return;
       camera.aspect = w / h;
-      baseZ =
-        camera.aspect < 1
-          ? (18.5 / Math.max(camera.aspect, 0.45)) * 0.8
-          : 18.5;
+      isPortrait = camera.aspect < 1;
+      baseZ = isPortrait
+        ? (18.5 / Math.max(camera.aspect, 0.45)) * 0.8
+        : 18.5;
+      hawkMat.uniforms.uDotScale.value = isPortrait
+        ? 1.55
+        : w <= 1440
+        ? 1.15
+        : 1.0;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       composer.setSize(w, h);
@@ -759,6 +847,14 @@ export default function ThreeDragonBackground() {
       time += dt;
 
       smoothScroll += (scrollTargetRef.current - smoothScroll) * 0.08;
+
+      const mobileSphereShift =
+        isHomeRef.current && isPortrait
+          ? 1 - smoothstep(0.0, 0.25, smoothScroll)
+          : 0;
+      const sphereScale = 1 - mobileSphereShift * 0.22;
+      const sphereOffsetX = 0;
+      const sphereOffsetY = -1.75 * mobileSphereShift;
 
       const wingCycle = time * 3.1;
       const soarBobY = -Math.sin(wingCycle - 0.55) * 0.34;
@@ -812,9 +908,9 @@ export default function ThreeDragonBackground() {
         const sy2 = sy0 * cosX - sz1 * sinX;
         const sz2 = sy0 * sinX + sz1 * cosX;
 
-        const fx = sx1;
-        const fy = sy2 + 0.15;
-        const fz = sz2 - 1.0;
+        const fx = sx1 * sphereScale + sphereOffsetX;
+        const fy = sy2 * sphereScale + 0.15 + sphereOffsetY;
+        const fz = sz2 * sphereScale - 1.0;
 
         const start = assembleDelay[i] * 0.45;
         const end = Math.min(0.96, start + 0.52);
@@ -847,6 +943,21 @@ export default function ThreeDragonBackground() {
       nebulaMat.uniforms.uTime.value = time;
       nebulaMat.uniforms.uScroll.value = smoothScroll;
       stars.rotation.z = time * 0.003;
+
+      const capVisibility = isHomeRef.current
+        ? 1 - smoothstep(0.0, 0.16, smoothScroll)
+        : 0;
+      ornamentCapGroup.visible = capVisibility > 0.01;
+      if (ornamentCapGroup.visible) {
+        violetChainMat.opacity = capVisibility;
+        silverChainMat.opacity = capVisibility;
+        ornamentCapGroup.scale.setScalar(sphereScale);
+        ornamentCapGroup.position.set(
+          sphereOffsetX,
+          0.15 + sphereOffsetY + 5.27 * sphereScale + smoothScroll * 3.5,
+          -1.0
+        );
+      }
 
       const targetYaw = mouse.x * 0.72;
       const targetPitch = Math.max(-0.4, Math.min(0.4, mouse.y * 0.38));

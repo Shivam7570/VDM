@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { useAudit } from "../../context/AuditContext";
 import { submitAuditRequest } from "../../services/api";
 import {
@@ -30,6 +29,11 @@ import {
 } from "lucide-react";
 import vdmraket from '../../assets/vdmmarket.png';
 import logo from '../../assets/LogoVDM.png';
+import ThreeDottedSanta from './ThreeDottedSanta';
+import ChristmasHeroDecor, {
+    MerryChristmasBanner,
+    SantaHat
+} from './ChristmasHeroDecor';
 
 export default function HomeS() {
     const { openAuditModal } = useAudit();
@@ -377,48 +381,59 @@ export default function HomeS() {
             {/* SUBTLE AMBIENT VIOLET/DARK GLOW OVERLAY */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[520px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent blur-[120px] pointer-events-none z-0" />
 
-            {/* HERO SECTION */}
-            <section className="relative pt-20 sm:pt-24 lg:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto flex items-start z-10 overflow-x-hidden">
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+            {/* HERO SECTION WRAPPER (Full-width festive framing) */}
+            <div className="relative w-full min-h-[600px] lg:min-h-[680px] xl:min-h-[720px] overflow-hidden z-10">
+                {/* Festive Christmas Garland, Fairy Lights, Purple-Gold Bauble & Corner Gifts */}
+                <ChristmasHeroDecor />
+
+                <section className="relative pt-20 sm:pt-24 lg:pt-8 xl:pt-10 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-10 xl:px-12 max-w-7xl mx-auto flex items-start z-10">
+
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 xl:gap-12 items-center w-full">
 
                     {/* Left Column */}
-                    <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
 
                         {/* BRAND MARQUEE BADGE */}
-                        <div className="inline-flex mt-0 items-center w-full max-w-[calc(100vw-2rem)] sm:max-w-md overflow-hidden bg-white/[0.04] backdrop-blur-md border border-amber-500/30 rounded-full px-0 py-2.5 shadow-lg relative">
+                        <div className="inline-flex mt-0 items-center w-full lg:max-w-sm xl:max-w-md overflow-hidden bg-white/[0.04] backdrop-blur-md border border-amber-500/30 rounded-full px-0 py-2 sm:py-2.5 shadow-lg relative">
                             <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-black/70 to-transparent z-10 pointer-events-none" />
                             <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-black/70 to-transparent z-10 pointer-events-none" />
 
                             <div className="animate-marquee flex items-center gap-6">
                                 {[...brands, ...brands].map((brand, i) => (
-                                    <span key={i} className="text-xs font-bold tracking-widest text-amber-300 uppercase whitespace-nowrap flex items-center gap-2">
+                                    <span key={i} className="text-[11px] sm:text-xs font-bold tracking-widest text-amber-300 uppercase whitespace-nowrap flex items-center gap-2">
                                         <span className="text-amber-500 text-[10px]">✦</span> {brand}
                                     </span>
                                 ))}
                             </div>
                         </div>
 
-                        {/* HERO HEADING */}
-                        <div className="space-y-2">
-                            <h1 className="text-2xl sm:text-4xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-md">
-                                Performance Marketing <br className="hidden sm:inline" />
+                        {/* HERO HEADING WITH MERRY CHRISTMAS BANNER & SANTA HAT */}
+                        <div className="space-y-1.5 sm:space-y-2">
+                            <MerryChristmasBanner />
+                            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] xl:text-[54px] 2xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-white drop-shadow-md">
+                                <span className="relative inline-block">
+                                    <SantaHat />P
+                                </span>
+                                erformance <br />
+                                Marketing <br />
                                 That Builds Brands.
                             </h1>
-                            <p className="text-xl sm:text-3xl lg:text-5xl font-extrabold text-[#f97316] tracking-tight drop-shadow-sm">
+                            <p className="text-[26px] sm:text-3xl lg:text-[36px] xl:text-[44px] 2xl:text-5xl font-extrabold text-[#f97316] tracking-tight drop-shadow-sm">
                                 Leads. Sales. Growth.
                             </p>
                         </div>
 
-                        <p className="text-stone-200 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+                        <p className="text-stone-200 text-sm sm:text-base xl:text-lg max-w-md xl:max-w-lg leading-relaxed">
                             We help Real Estate brands and Marketplace sellers grow with data-driven strategies that deliver measurable results.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 w-full">
+                        {/* Desktop CTA Buttons */}
+                        <div className="hidden lg:flex flex-row gap-3 xl:gap-4 pt-1 w-full">
                             <a
                                 href="https://wa.me/7651909139?text=Hi%2C%20I%20would%20like%20to%20book%20a%20Free%20Strategy%20Call!"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-sm sm:text-base w-full sm:w-auto"
+                                className="flex items-center justify-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white font-semibold px-5 xl:px-6 py-3 xl:py-3.5 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-sm xl:text-base whitespace-nowrap"
                             >
                                 <Calendar size={18} />
                                 <span>Get a Free Strategy Call</span>
@@ -426,63 +441,96 @@ export default function HomeS() {
 
                             <button
                                 onClick={openAuditModal}
-                                className="flex items-center justify-center space-x-2 bg-transparent border border-amber-500/50 hover:border-amber-400 text-white font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl transition-all duration-300 cursor-pointer text-sm sm:text-base w-full sm:w-auto"
+                                className="flex items-center justify-center space-x-2 bg-black/40 backdrop-blur-md border border-amber-500/50 hover:border-amber-400 text-white font-semibold px-5 xl:px-6 py-3 xl:py-3.5 rounded-xl transition-all duration-300 cursor-pointer text-sm xl:text-base whitespace-nowrap"
                             >
                                 <FileText size={18} className="text-amber-400" />
                                 <span>Request a Marketing Audit</span>
                             </button>
                         </div>
+
+                        {/* Phone Showcase Stage: Clear window for Three.js Hanging Sphere & Festive 3D Gifts */}
+                        <div
+                            aria-hidden="true"
+                            className="lg:hidden relative h-[195px] sm:h-[235px] w-full pointer-events-none select-none"
+                        />
                     </div>
 
-                    {/* Right Column: Key Stats Card */}
-                    <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                        <div className="card-emerge-animation bg-white/[0.04] backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-6 transform-gpu">
+                    {/* Right Column: Key Stats Card (2x2 Grid on Phone, 1-Col Stack + Dotted Dancing Santa on Laptop/Desktop) */}
+                    <div className="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
+                        <div className="card-emerge-animation relative bg-black/55 lg:bg-white/[0.04] backdrop-blur-md border border-amber-500/25 lg:border-white/20 rounded-2xl lg:rounded-3xl w-full max-w-md lg:max-w-[420px] xl:max-w-[465px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] grid grid-cols-2 lg:grid-cols-1 lg:p-6 xl:p-8 lg:space-y-5 xl:space-y-6 overflow-hidden transform-gpu">
 
-                            <div className="flex items-center space-x-4">
-                                <div className="p-3.5 rounded-2xl bg-[#d94834]/20 text-[#f97316]">
-                                    <Briefcase size={28} />
+                            {/* Interactive 3D Dotted Smiling Santa inside right side of Stats Card */}
+                            <div className="hidden lg:block absolute right-1 top-2 bottom-2 w-[47%] z-20">
+                                <ThreeDottedSanta />
+                            </div>
+
+                            <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0 border-r border-b lg:border-r-0 lg:border-b-0 border-white/10">
+                                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">
+                                    <Briefcase className="w-5 h-5 sm:w-7 sm:h-7" />
                                 </div>
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white tabular-nums">{projects}+</h3>
-                                    <p className="text-xs text-stone-300 font-medium">Projects Delivered</p>
+                                <div className="min-w-0">
+                                    <h3 className="text-lg sm:text-2xl font-bold text-white tabular-nums leading-tight">{projects}+</h3>
+                                    <p className="text-[11px] sm:text-xs text-stone-300 font-medium truncate">Projects Delivered</p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center space-x-4">
-                                <div className="p-3.5 rounded-2xl bg-[#d94834]/20 text-[#f97316]">
-                                    <Star size={28} />
+                            <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0 border-b lg:border-b-0 border-white/10">
+                                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">
+                                    <Star className="w-5 h-5 sm:w-7 sm:h-7" />
                                 </div>
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white tabular-nums">{revenue}%</h3>
-                                    <p className="text-xs text-stone-300 font-medium"> Client Satisfaction</p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center space-x-4">
-                                <div className="p-3.5 rounded-2xl bg-[#d94834]/20 text-[#f97316]">
-                                    <RefreshCw size={28} />
-                                </div>
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white tabular-nums">{leads}°</h3>
-                                    <p className="text-xs text-stone-300 font-medium"> Marketing</p>
+                                <div className="min-w-0">
+                                    <h3 className="text-lg sm:text-2xl font-bold text-white tabular-nums leading-tight">{revenue}%</h3>
+                                    <p className="text-[11px] sm:text-xs text-stone-300 font-medium truncate">Client Satisfaction</p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center space-x-4">
-                                <div className="p-3.5 rounded-2xl bg-[#d94834]/20 text-[#f97316]">
-                                    <Target size={28} />
+                            <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0 border-r lg:border-r-0 border-white/10">
+                                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">
+                                    <RefreshCw className="w-5 h-5 sm:w-7 sm:h-7" />
                                 </div>
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white tabular-nums">ROAS {roasMin}X - {roasMax}X</h3>
-                                    <p className="text-xs text-stone-300 font-medium">Across Campaigns</p>
+                                <div className="min-w-0">
+                                    <h3 className="text-lg sm:text-2xl font-bold text-white tabular-nums leading-tight">{leads}°</h3>
+                                    <p className="text-[11px] sm:text-xs text-stone-300 font-medium truncate">Marketing</p>
+                                </div>
+                            </div>
+
+                            <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0">
+                                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">
+                                    <Target className="w-5 h-5 sm:w-7 sm:h-7" />
+                                </div>
+                                <div className="min-w-0">
+                                    <h3 className="text-base sm:text-2xl font-bold text-white tabular-nums leading-tight">ROAS {roasMin}X - {roasMax}X</h3>
+                                    <p className="text-[11px] sm:text-xs text-stone-300 font-medium truncate">Across Campaigns</p>
                                 </div>
                             </div>
 
                         </div>
+
+                        {/* Mobile CTA Buttons below 2x2 Stats Card */}
+                        <div className="flex lg:hidden flex-col sm:flex-row gap-3 pt-1 w-full max-w-md">
+                            <a
+                                href="https://wa.me/7651909139?text=Hi%2C%20I%20would%20like%20to%20book%20a%20Free%20Strategy%20Call!"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white font-semibold px-5 py-3 rounded-xl shadow-lg transition-all duration-300 text-sm w-full sm:w-auto"
+                            >
+                                <Calendar size={16} />
+                                <span>Get a Free Strategy Call</span>
+                            </a>
+
+                            <button
+                                onClick={openAuditModal}
+                                className="flex items-center justify-center space-x-2 bg-black/50 backdrop-blur-md border border-amber-500/50 hover:border-amber-400 text-white font-semibold px-5 py-3 rounded-xl transition-all duration-300 cursor-pointer text-sm w-full sm:w-auto"
+                            >
+                                <FileText size={16} className="text-amber-400" />
+                                <span>Request a Marketing Audit</span>
+                            </button>
+                        </div>
                     </div>
 
                 </div>
-            </section>
+                </section>
+            </div>
 
             {/* SERVICES SECTION - 4 CARDS GRID */}
             <section className="relative z-10 py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">

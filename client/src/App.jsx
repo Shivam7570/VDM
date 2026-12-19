@@ -16,12 +16,15 @@ import AISolution from './Component/AISolution'
 import ThreeDragonBackground from './Component/ThreeDragonBackground'
 import PrivacyPolicy from './Component/PrivacyPolicy'
 import DataDeletion from './Component/DataDeletion'
+import Snowfall from './Component/Snowfall'
 
 function App() {
   return (
     <AuditProvider>
       {/* Global 3D Scroll-Driven Dotted-Sphere-to-Dragon Background */}
       <ThreeDragonBackground />
+      {/* Global Falling Snow Across Entire Website */}
+      <Snowfall />
       {/* Custom Glowing Golden Cursor with Sparkling Trail */}
       <GoldenCursor />
       <div className="relative z-10 min-h-screen">

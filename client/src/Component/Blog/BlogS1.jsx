@@ -14,11 +14,11 @@ export default function BlogS1() {
                         <span>VDigimarks Knowledge Hub</span>
                     </div>
 
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#09101d] leading-tight">
+                    <h1 className="vdm-heading !text-[#09101d]">
                         Insights. Strategies. <br />
-                        <span className="text-amber-600">Measurable Growth.</span>
+                        <em className="accent-serif">Measurable Growth.</em>
                     </h1>
-                    <p className="text-stone-600 text-sm sm:text-base max-w-lg leading-relaxed">
+                    <p className="vdm-body !text-stone-600 max-w-2xl">
                         Expert insights, proven strategies and actionable tips on Real Estate
                         Marketing &amp; Marketplace Growth to help your business grow faster.
                     </p>
@@ -26,17 +26,17 @@ export default function BlogS1() {
                     <div className="flex flex-wrap gap-3 pt-2">
                         <Link
                             to="/request-audit"
-                            className="flex items-center space-x-2 bg-[#09101d] hover:bg-[#14213d] text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl transition-all shadow-md cursor-pointer"
+                            className="vdm-btn"
                         >
                             <span>Get Free Marketing Audit</span>
-                            <ArrowRight size={15} />
+                            <ArrowRight size={18} />
                         </Link>
                         <Link
                             to="/contact"
-                            className="flex items-center space-x-2 bg-transparent hover:bg-amber-500/10 border border-amber-800/30 text-stone-900 text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl transition-all cursor-pointer"
+                            className="vdm-btn-outline"
                         >
                             <span>Book a Strategy Call</span>
-                            <ArrowRight size={15} />
+                            <ArrowRight size={18} />
                         </Link>
                     </div>
                 </div>

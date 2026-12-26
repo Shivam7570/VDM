@@ -102,10 +102,10 @@ export default function RequestAudit() {
                         <Sparkles size={14} className="animate-spin" />
                         <span>Free Performance Marketing Audit</span>
                     </div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Unlock Hidden Growth & Stop Wasting <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">Ad Spend</span>
+                    <h1 className="vdm-heading">
+                        Unlock Hidden Growth & Stop Wasting <em className="accent-serif">Ad Spend</em>
                     </h1>
-                    <p className="mt-4 text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl mx-auto">
+                    <p className="vdm-body mt-4 max-w-3xl mx-auto">
                         Get a detailed, customized 360° Marketing & Ad Performance Audit prepared by senior growth strategists. Zero obligation, 100% actionable insights.
                     </p>
                 </div>

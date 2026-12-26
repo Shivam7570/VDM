@@ -1,32 +1,33 @@
 import React from 'react';
-import { Calendar, FileText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAudit } from '../../context/AuditContext';
 
 export default function CTASection() {
     const { openAuditModal } = useAudit();
     return (
-        <section className="w-full bg-black/40 text-white py-12 px-6 md:px-12 relative overflow-hidden font-sans border-t border-b border-white/5">
+        <section className="w-full bg-transparent text-white py-12 px-6 md:px-12 relative overflow-hidden font-sans">
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
 
                 {/* Left Side: Headline & Buttons */}
-                <div className="space-y-4 text-center lg:text-left max-w-2xl">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                        Ready to Scale Your Business?
+                <div className="space-y-5 text-center lg:text-left max-w-3xl">
+                    <h2 className="vdm-h2">
+                        Ready to Scale Your <em className="accent-serif">Business?</em>
                     </h2>
-                    <p className="text-gray-300 text-sm sm:text-base font-normal">
+                    <p className="vdm-body">
                         Book a free strategy call or get your marketing audit today.
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-[#D9383A] hover:bg-[#c02d2f] text-white font-medium text-sm px-5 py-3 rounded-xl transition-all shadow-lg shadow-red-900/20">
-                            <Calendar className="w-4 h-4" />
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+                        <Link to="/contact" className="vdm-btn">
                             <span>Book a Strategy Call</span>
+                            <span className="vdm-btn-icon">
+                                <ArrowUpRight className="w-4 h-4" />
+                            </span>
                         </Link>
 
-                        <button onClick={openAuditModal} className="inline-flex items-center gap-2 bg-transparent hover:bg-white/5 text-white border border-gray-600 hover:border-gray-400 font-medium text-sm px-5 py-3 rounded-xl transition-all cursor-pointer">
-                            <FileText className="w-4 h-4 text-gray-300" />
+                        <button onClick={openAuditModal} className="vdm-btn-outline">
                             <span>Get Your Free Audit</span>
                         </button>
                     </div>

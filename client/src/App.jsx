@@ -11,22 +11,15 @@ import CaseStudies from './Component/CaseStudies'
 import RequestAudit from './Component/RequestAudit'
 import { AuditProvider } from './context/AuditContext'
 import Serivice2 from './Component/Serivice2'
-import GoldenCursor from './Component/GoldenCursor'
 import AISolution from './Component/AISolution'
-import ThreeDragonBackground from './Component/ThreeDragonBackground'
 import PrivacyPolicy from './Component/PrivacyPolicy'
 import DataDeletion from './Component/DataDeletion'
-import Snowfall from './Component/Snowfall'
+import ScrollStoryScene from './Component/ScrollStoryScene'
 
 function App() {
   return (
     <AuditProvider>
-      {/* Global 3D Scroll-Driven Dotted-Sphere-to-Dragon Background */}
-      <ThreeDragonBackground />
-      {/* Global Falling Snow Across Entire Website */}
-      <Snowfall />
-      {/* Custom Glowing Golden Cursor with Sparkling Trail */}
-      <GoldenCursor />
+      <ScrollStoryScene />
       <div className="relative z-10 min-h-screen">
         <Navbar />
         <Routes>

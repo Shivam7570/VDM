@@ -34,30 +34,30 @@ export default function HeroSection() {
 
                 {/* Left Column */}
                 <div className="lg:col-span-7 space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
-                    <p className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-slate-300 uppercase">
+                    <p className="vdm-label">
                         Performance Marketing For Real Estate Brands
                     </p>
 
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-                        Real Estate <span className="text-[#f5a623]">Marketing</span> <br className="hidden sm:inline" />
+                    <h1 className="vdm-heading">
+                        Real Estate <em className="accent-serif">Marketing</em> <br className="hidden sm:inline" />
                         That Turns Attention Into <br className="hidden sm:inline" />
-                        <span className="text-[#f5a623]">Qualified Leads</span>
+                        <em className="accent-serif">Qualified Leads</em>
                     </h1>
 
-                    <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+                    <p className="vdm-body max-w-2xl">
                         We help developers, builders and real estate brands generate qualified enquiries, promote projects and build a powerful digital presence that drives measurable growth.
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2 w-full sm:w-auto">
-                        <button className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-[#f5a623] hover:bg-[#d98f19] text-[#070b14] font-bold text-xs sm:text-sm px-6 py-3 rounded-lg transition-all shadow-md">
+                    <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 w-full sm:w-auto">
+                        <button className="vdm-btn w-full sm:w-auto">
                             <span>Book a Free Strategy Call</span>
-                            <ArrowRight size={14} strokeWidth={3} />
+                            <ArrowRight size={18} />
                         </button>
 
-                        <button onClick={openAuditModal} className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-transparent hover:bg-white/5 text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-lg border border-amber-500/40 transition-all cursor-pointer">
+                        <button onClick={openAuditModal} className="vdm-btn-outline w-full sm:w-auto">
                             <span>Get a Free Marketing Audit</span>
-                            <ArrowRight size={14} className="text-slate-300" />
+                            <ArrowRight size={18} />
                         </button>
                     </div>
 

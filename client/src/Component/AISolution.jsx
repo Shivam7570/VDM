@@ -3,10 +3,10 @@ import AiShome2 from './AISolution/AiShome2'
 
 const AISolution = () => {
   return (
-    <div>
+    <main className="relative w-full overflow-x-clip">
       <AIshome />
       <AiShome2 />
-    </div>
+    </main>
   )
 }
 

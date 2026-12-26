@@ -5,6 +5,7 @@ import {
     Calendar,
     FileText,
     ArrowRight,
+    ArrowUpRight,
     Building2,
     TrendingUp,
     Users,
@@ -27,19 +28,14 @@ import {
     Smartphone,
     Sparkles
 } from "lucide-react";
-import vdmraket from '../../assets/vdmmarket.png';
 import logo from '../../assets/LogoVDM.png';
-import ThreeDottedSanta from './ThreeDottedSanta';
-import ChristmasHeroDecor, {
-    MerryChristmasBanner,
-    SantaHat
-} from './ChristmasHeroDecor';
+import RealEstateCity3D from './RealEstateCity3D';
+import MarketplaceGlobe3D from './MarketplaceGlobe3D';
+import PaidAdsTarget3D from './PaidAdsTarget3D';
+import AICoreScene from './AICoreScene';
 
 export default function HomeS() {
     const { openAuditModal } = useAudit();
-    const [isDesktop, setIsDesktop] = useState(() =>
-        typeof window !== "undefined" ? window.innerWidth >= 1024 : true
-    );
     // SPLASH SCREEN STATE
     const [showSplash, setShowSplash] = useState(true);
     const [splashFading, setSplashFading] = useState(false);
@@ -63,19 +59,6 @@ export default function HomeS() {
     const [leads, setLeads] = useState(0);
     const [roasMin, setRoasMin] = useState(0);
     const [roasMax, setRoasMax] = useState(0);
-
-    // TRACK DESKTOP VS PHONE VIEWPORT FOR SINGLE-INSTANCE BHANGRA SANTA
-    useEffect(() => {
-        if (typeof window === "undefined") return;
-        const mql = window.matchMedia("(min-width: 1024px)");
-        const onChange = (e) => setIsDesktop(e.matches);
-        if (mql.addEventListener) {
-            mql.addEventListener("change", onChange);
-            return () => mql.removeEventListener("change", onChange);
-        }
-        mql.addListener(onChange);
-        return () => mql.removeListener(onChange);
-    }, []);
 
     // HANDLE INTRO SPLASH SCREEN
     useEffect(() => {
@@ -391,23 +374,21 @@ export default function HomeS() {
                 }
             `}</style>
 
-            {/* MAIN BACKGROUND LAYER (Transparent so global Black 3D Hawk/Dragon shows through) */}
-            <div className="absolute inset-0 bg-black/20 pointer-events-none z-0" />
+            {/* MAIN BACKGROUND LAYER */}
+            <div className="absolute inset-0 bg-transparent pointer-events-none z-0" />
 
             {/* SUBTLE AMBIENT VIOLET/DARK GLOW OVERLAY */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[520px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent blur-[120px] pointer-events-none z-0" />
 
-            {/* HERO SECTION WRAPPER (Full-width festive framing) */}
+            {/* HERO SECTION WRAPPER */}
             <div className="relative w-full min-h-[600px] lg:min-h-[680px] xl:min-h-[720px] overflow-hidden z-10">
-                {/* Festive Christmas Garland, Fairy Lights, Purple-Gold Bauble & Corner Gifts */}
-                <ChristmasHeroDecor />
 
-                <section className="relative pt-20 sm:pt-24 lg:pt-8 xl:pt-10 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-10 xl:px-12 max-w-7xl mx-auto flex items-start z-10">
+                <section className="relative pt-20 sm:pt-24 lg:pt-12 xl:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 xl:px-12 max-w-[1440px] mx-auto flex items-start z-10">
 
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 xl:gap-12 items-center w-full">
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center w-full">
 
                     {/* Left Column */}
-                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                    <div className="lg:col-span-8 space-y-5 sm:space-y-6">
 
                         {/* BRAND MARQUEE BADGE */}
                         <div className="inline-flex mt-0 items-center w-full lg:max-w-sm xl:max-w-md overflow-hidden bg-white/[0.04] backdrop-blur-md border border-amber-500/30 rounded-full px-0 py-2 sm:py-2.5 shadow-lg relative">
@@ -423,69 +404,48 @@ export default function HomeS() {
                             </div>
                         </div>
 
-                        {/* HERO HEADING WITH MERRY CHRISTMAS BANNER & SANTA HAT */}
-                        <div className="space-y-1.5 sm:space-y-2">
-                            <MerryChristmasBanner />
-                            <h1 className="text-[30px] sm:text-4xl lg:text-[44px] xl:text-[54px] 2xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-white drop-shadow-md">
-                                <span className="relative inline-block">
-                                    <SantaHat />P
-                                </span>
-                                erformance <br />
+                        {/* HERO HEADING */}
+                        <div className="space-y-3 sm:space-y-4">
+                            <h1 className="vdm-heading">
+                                Performance <br />
                                 Marketing <br />
-                                That Builds Brands.
+                                That Builds <em className="accent-serif">Brands.</em>
                             </h1>
-                            <p className="text-[26px] sm:text-3xl lg:text-[36px] xl:text-[44px] 2xl:text-5xl font-extrabold text-[#f97316] tracking-tight drop-shadow-sm">
-                                Leads. Sales. Growth.
+                            <p className="vdm-h3 font-semibold text-[#F4F4F2]">
+                                Leads. Sales. <em className="accent-serif">Growth.</em>
                             </p>
                         </div>
 
-                        <p className="text-stone-200 text-sm sm:text-base xl:text-lg max-w-md xl:max-w-lg leading-relaxed">
+                        <p className="vdm-body max-w-2xl">
                             We help Real Estate brands and Marketplace sellers grow with data-driven strategies that deliver measurable results.
                         </p>
 
                         {/* Desktop CTA Buttons */}
-                        <div className="hidden lg:flex flex-row gap-3 xl:gap-4 pt-1 w-full">
+                        <div className="hidden lg:flex flex-wrap gap-4 pt-3 w-full">
                             <a
                                 href="https://wa.me/7651909139?text=Hi%2C%20I%20would%20like%20to%20book%20a%20Free%20Strategy%20Call!"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white font-semibold px-5 xl:px-6 py-3 xl:py-3.5 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-sm xl:text-base whitespace-nowrap"
+                                className="vdm-btn"
                             >
-                                <Calendar size={18} />
                                 <span>Get a Free Strategy Call</span>
+                                <span className="vdm-btn-icon">
+                                    <ArrowUpRight size={18} />
+                                </span>
                             </a>
 
                             <button
                                 onClick={openAuditModal}
-                                className="flex items-center justify-center space-x-2 bg-black/40 backdrop-blur-md border border-amber-500/50 hover:border-amber-400 text-white font-semibold px-5 xl:px-6 py-3 xl:py-3.5 rounded-xl transition-all duration-300 cursor-pointer text-sm xl:text-base whitespace-nowrap"
+                                className="vdm-btn-outline"
                             >
-                                <FileText size={18} className="text-amber-400" />
                                 <span>Request a Marketing Audit</span>
                             </button>
                         </div>
-
-                        {/* Phone Showcase Stage: Clear window for Hanging Sphere + Interactive Bhangra Santa on right */}
-                        <div
-                            className="lg:hidden relative h-[215px] sm:h-[245px] w-full pointer-events-none select-none"
-                        >
-                            {!isDesktop && (
-                                <div className="pointer-events-auto absolute -right-2 -top-2 bottom-0 w-[49%] sm:w-[44%] z-20">
-                                    <ThreeDottedSanta />
-                                </div>
-                            )}
-                        </div>
                     </div>
 
-                    {/* Right Column: Key Stats Card (2x2 Grid on Phone, 1-Col Stack + Dotted Dancing Santa on Laptop/Desktop) */}
-                    <div className="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
-                        <div className="card-emerge-animation relative bg-black/55 lg:bg-white/[0.04] backdrop-blur-md border border-amber-500/25 lg:border-white/20 rounded-2xl lg:rounded-3xl w-full max-w-md lg:max-w-[420px] xl:max-w-[465px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] grid grid-cols-2 lg:grid-cols-1 lg:p-6 xl:p-8 lg:space-y-5 xl:space-y-6 overflow-hidden transform-gpu">
-
-                            {/* Interactive 3D Dotted Smiling Santa inside right side of Stats Card */}
-                            {isDesktop && (
-                                <div className="hidden lg:block absolute right-1 top-2 bottom-2 w-[47%] z-20">
-                                    <ThreeDottedSanta />
-                                </div>
-                            )}
+                    {/* Right Column: Key Stats Card */}
+                    <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-4">
+                        <div className="card-emerge-animation relative bg-transparent border border-amber-500/25 lg:border-white/20 rounded-2xl lg:rounded-3xl w-full max-w-md lg:max-w-[420px] xl:max-w-[465px] grid grid-cols-2 lg:grid-cols-1 lg:p-6 xl:p-8 lg:space-y-5 xl:space-y-6 overflow-hidden transform-gpu">
 
                             <div className="relative z-10 flex items-center space-x-3 sm:space-x-4 p-4 lg:p-0 border-r border-b lg:border-r-0 lg:border-b-0 border-white/10">
                                 <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#d94834]/20 text-[#f97316] shrink-0">
@@ -530,22 +490,23 @@ export default function HomeS() {
                         </div>
 
                         {/* Mobile CTA Buttons below 2x2 Stats Card */}
-                        <div className="flex lg:hidden flex-col sm:flex-row gap-3 pt-1 w-full max-w-md">
+                        <div className="flex lg:hidden flex-col sm:flex-row gap-3 pt-2 w-full max-w-md">
                             <a
                                 href="https://wa.me/7651909139?text=Hi%2C%20I%20would%20like%20to%20book%20a%20Free%20Strategy%20Call!"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white font-semibold px-5 py-3 rounded-xl shadow-lg transition-all duration-300 text-sm w-full sm:w-auto"
+                                className="vdm-btn w-full sm:w-auto"
                             >
-                                <Calendar size={16} />
                                 <span>Get a Free Strategy Call</span>
+                                <span className="vdm-btn-icon">
+                                    <ArrowUpRight size={18} />
+                                </span>
                             </a>
 
                             <button
                                 onClick={openAuditModal}
-                                className="flex items-center justify-center space-x-2 bg-black/50 backdrop-blur-md border border-amber-500/50 hover:border-amber-400 text-white font-semibold px-5 py-3 rounded-xl transition-all duration-300 cursor-pointer text-sm w-full sm:w-auto"
+                                className="vdm-btn-outline w-full sm:w-auto"
                             >
-                                <FileText size={16} className="text-amber-400" />
                                 <span>Request a Marketing Audit</span>
                             </button>
                         </div>
@@ -561,39 +522,35 @@ export default function HomeS() {
 
                     {/* CARD 1: Real Estate Marketing */}
                     <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
-                        <div>
-                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                                <div className="sm:col-span-7 space-y-4">
-                                    <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-red-500/15 text-[#f97316]">
-                                            <Building2 size={32} />
-                                        </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                                            Real Estate <br />
-                                            Marketing
-                                        </h2>
+                        <div className="flex flex-col">
+                            {/* Centered Full-Width 3D Night City Showcase */}
+                            <div className="w-full h-[300px] sm:h-[360px] flex items-center justify-center rounded-2xl overflow-hidden relative mb-5">
+                                <RealEstateCity3D />
+                            </div>
+
+                            <div className="space-y-4">
+                                <div className="flex items-center space-x-3">
+                                    <div className="p-3 rounded-2xl bg-[#8F84E8]/15 text-[#8F84E8]">
+                                        <Building2 size={32} />
                                     </div>
-
-                                    <p className="text-stone-300 text-sm leading-relaxed">
-                                        End-to-end marketing solutions to generate high-quality leads and build strong brand presence for real estate businesses.
-                                    </p>
-
-                                    <a
-                                        href="/services/real-estate"
-                                        className="inline-flex items-center space-x-2 bg-[#d94834] hover:bg-[#c03c29] text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
-                                    >
-                                        <span>Explore Real Estate Services</span>
-                                        <ArrowRight size={16} />
-                                    </a>
+                                    <h3 className="vdm-h3 text-[#F4F4F2]">
+                                        Real Estate Marketing
+                                    </h3>
                                 </div>
 
-                                <div className="sm:col-span-5 h-48 sm:h-full min-h-[180px] rounded-2xl overflow-hidden relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=800&auto=format&fit=crop"
-                                        alt="Real Estate Apartments"
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                </div>
+                                <p className="vdm-card-text">
+                                    End-to-end marketing solutions to generate high-quality leads and build strong brand presence for real estate businesses.
+                                </p>
+
+                                <a
+                                    href="/services/real-estate"
+                                    className="vdm-btn w-full"
+                                >
+                                    <span>Explore Real Estate Services</span>
+                                    <span className="vdm-btn-icon">
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                </a>
                             </div>
 
                             <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
@@ -637,39 +594,35 @@ export default function HomeS() {
 
                     {/* CARD 2: Marketplace Marketing */}
                     <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
-                        <div>
-                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                                <div className="sm:col-span-7 space-y-4">
-                                    <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-sky-500/15 text-sky-400">
-                                            <ShoppingBag size={32} />
-                                        </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                                            Marketplace <br />
-                                            Marketing
-                                        </h2>
+                        <div className="flex flex-col">
+                            {/* Centered Full-Width 3D Marketplace Globe Showcase */}
+                            <div className="w-full h-[300px] sm:h-[360px] flex items-center justify-center rounded-2xl overflow-hidden relative mb-5">
+                                <MarketplaceGlobe3D />
+                            </div>
+
+                            <div className="space-y-4">
+                                <div className="flex items-center space-x-3">
+                                    <div className="p-3 rounded-2xl bg-[#8F84E8]/15 text-[#8F84E8]">
+                                        <ShoppingBag size={32} />
                                     </div>
-
-                                    <p className="text-stone-300 text-sm leading-relaxed">
-                                        Scale your marketplace business with our expertise across leading global and quick commerce platforms.
-                                    </p>
-
-                                    <a
-                                        href="/services/marketplace"
-                                        className="inline-flex items-center space-x-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
-                                    >
-                                        <span>Explore Marketplace Services</span>
-                                        <ArrowRight size={16} />
-                                    </a>
+                                    <h3 className="vdm-h3 text-[#F4F4F2]">
+                                        Marketplace Marketing
+                                    </h3>
                                 </div>
 
-                                <div className="sm:col-span-5 h-98 w-full sm:h-full min-h-[190px] rounded-2xl flex items-center justify-center p-2 relative bg-white/5 border border-white/10 overflow-hidden">
-                                    <img
-                                        src={vdmraket}
-                                        alt="Marketplace Shopping App"
-                                        className="w-auto h-full scale-150 object-contain rounded-xl group-hover:scale-135 transition-transform duration-500"
-                                    />
-                                </div>
+                                <p className="vdm-card-text">
+                                    Scale your marketplace business with our expertise across leading global and quick commerce platforms.
+                                </p>
+
+                                <a
+                                    href="/services/marketplace"
+                                    className="vdm-btn w-full"
+                                >
+                                    <span>Explore Marketplace Services</span>
+                                    <span className="vdm-btn-icon">
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                </a>
                             </div>
 
                             <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-4 gap-4 items-center justify-items-center opacity-90">
@@ -688,42 +641,38 @@ export default function HomeS() {
 
                     {/* CARD 3: Paid Ads & Performance Marketing */}
                     <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
-                        <div>
-                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                                <div className="sm:col-span-7 space-y-4">
-                                    <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-amber-500/15 text-amber-400">
-                                            <BarChart3 size={32} />
-                                        </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                                            Paid Ads & <br />
-                                            Performance
-                                        </h2>
-                                    </div>
-
-                                    <p className="text-stone-300 text-sm leading-relaxed">
-                                        Maximize your ROI with targeted ad campaigns on Meta, Google, and TikTok that turn clicks into loyal clients.
-                                    </p>
-
-                                    <a
-                                        href="/services/paid-ads"
-                                        className="inline-flex items-center space-x-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
-                                    >
-                                        <span>Explore Performance Ads</span>
-                                        <ArrowRight size={16} />
-                                    </a>
-                                </div>
-
-                                <div className="sm:col-span-5 h-48 sm:h-full min-h-[180px] rounded-2xl overflow-hidden relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
-                                        alt="Performance Marketing Analytics"
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                </div>
+                        <div className="flex flex-col">
+                            {/* Centered Full-Width 3D Target & Dart Showcase */}
+                            <div className="w-full h-[290px] sm:h-[340px] flex items-center justify-center rounded-2xl overflow-hidden relative mb-4">
+                                <PaidAdsTarget3D />
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
+                            <div className="space-y-3.5">
+                                <div className="flex items-center space-x-3">
+                                    <div className="p-3 rounded-2xl bg-[#8F84E8]/15 text-[#8F84E8]">
+                                        <BarChart3 size={30} />
+                                    </div>
+                                    <h3 className="vdm-h3 text-[#F4F4F2]">
+                                        Paid Ads &amp; Performance
+                                    </h3>
+                                </div>
+
+                                <p className="vdm-card-text">
+                                    Maximize your ROI with targeted ad campaigns on Meta, Google, and TikTok that turn clicks into loyal clients.
+                                </p>
+
+                                <a
+                                    href="/services/paid-ads"
+                                    className="vdm-btn w-full"
+                                >
+                                    <span>Explore Performance Ads</span>
+                                    <span className="vdm-btn-icon">
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                </a>
+                            </div>
+
+                            <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
                                 <div className="flex flex-col items-center space-y-1.5">
                                     <div className="p-2.5 rounded-full bg-amber-500/15 text-amber-400">
                                         <Target size={18} />
@@ -764,42 +713,38 @@ export default function HomeS() {
 
                     {/* CARD 4: Branding, Web & Tech Development */}
                     <div className="bg-white/[0.04] backdrop-blur-md border border-white/15 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden relative group hover:border-white/30 transition-colors">
-                        <div>
-                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                                <div className="sm:col-span-7 space-y-4">
-                                    <div className="flex items-center space-x-3">
-                                        <div className="p-3 rounded-2xl bg-indigo-500/15 text-indigo-400">
-                                            <Code size={32} />
-                                        </div>
-                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                                            Branding & <br />
-                                            Web Development
-                                        </h2>
-                                    </div>
-
-                                    <p className="text-stone-300 text-sm leading-relaxed">
-                                        High-converting websites, web apps, and modern visual identities built to give your brand a superior digital presence.
-                                    </p>
-
-                                    <a
-                                        href="/services/web-tech"
-                                        className="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-3 rounded-lg transition-all duration-300"
-                                    >
-                                        <span>Explore Tech & Web Services</span>
-                                        <ArrowRight size={16} />
-                                    </a>
-                                </div>
-
-                                <div className="sm:col-span-5 h-48 sm:h-full min-h-[180px] rounded-2xl overflow-hidden relative">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-                                        alt="Web & Software Development"
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                </div>
+                        <div className="flex flex-col">
+                            {/* Centered Full-Width 3D Liquid Metal AI Core Showcase */}
+                            <div className="w-full h-[290px] sm:h-[340px] flex items-center justify-center rounded-2xl overflow-hidden relative mb-4">
+                                <AICoreScene />
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
+                            <div className="space-y-3.5">
+                                <div className="flex items-center space-x-3">
+                                    <div className="p-3 rounded-2xl bg-[#8F84E8]/15 text-[#8F84E8]">
+                                        <Code size={30} />
+                                    </div>
+                                    <h3 className="vdm-h3 text-[#F4F4F2]">
+                                        Branding &amp; Web Development
+                                    </h3>
+                                </div>
+
+                                <p className="vdm-card-text">
+                                    High-converting websites, web apps, and modern visual identities built to give your brand a superior digital presence.
+                                </p>
+
+                                <a
+                                    href="/services/web-tech"
+                                    className="vdm-btn w-full"
+                                >
+                                    <span>Explore Tech &amp; Web Services</span>
+                                    <span className="vdm-btn-icon">
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                </a>
+                            </div>
+
+                            <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-5 gap-2 text-center">
                                 <div className="flex flex-col items-center space-y-1.5">
                                     <div className="p-2.5 rounded-full bg-indigo-500/15 text-indigo-400">
                                         <Code size={18} />

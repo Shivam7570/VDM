@@ -15,37 +15,37 @@ export default function ContactHero() {
                     <div className="lg:col-span-6 space-y-6 text-left">
                         {/* Header Tag with Line */}
                         <div className="flex items-center space-x-3">
-                            <span className="text-xs font-bold tracking-widest text-amber-700 uppercase">
+                            <span className="vdm-label">
                                 CONTACT US
                             </span>
-                            <div className="w-12 h-[1px] bg-amber-400" />
+                            <div className="w-12 h-[1px] bg-[#8F84E8]" />
                         </div>
 
                         {/* Title */}
                         <div className="space-y-2">
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#09101d] leading-[1.1]">
+                            <h1 className="vdm-heading !text-[#09101d]">
                                 Let's Build Something <br />
-                                <span className="text-amber-600">Great Together!</span>
+                                <em className="accent-serif">Great Together!</em>
                             </h1>
                             {/* Decorative Accent Bar */}
-                            <div className="w-16 h-1.5 bg-amber-500 rounded-full" />
+                            <div className="w-16 h-1 bg-[#8F84E8] rounded-full" />
                         </div>
 
                         {/* Subheading */}
-                        <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-lg">
+                        <p className="vdm-body !text-stone-600 max-w-2xl">
                             Have a project in mind? Our experts are here to help you grow your real estate business or scale your brand across leading marketplaces.
                         </p>
 
                         {/* Action Buttons */}
                         <div className="flex flex-wrap items-center gap-4 pt-2">
-                            <button className="flex items-center space-x-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md transition-all duration-300">
+                            <button className="vdm-btn">
                                 <span>Book a Free Strategy Call</span>
-                                <ArrowRight size={16} />
+                                <ArrowRight size={18} />
                             </button>
 
-                            <button onClick={openAuditModal} className="flex items-center space-x-2 bg-white/80 hover:bg-white border border-amber-300 text-stone-900 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all duration-300 cursor-pointer">
+                            <button onClick={openAuditModal} className="vdm-btn-outline">
                                 <span>Get a Free Marketing Audit</span>
-                                <ArrowRight size={16} />
+                                <ArrowRight size={18} />
                             </button>
                         </div>
                     </div>

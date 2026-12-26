@@ -30,31 +30,31 @@ export default function HomeAS() {
                 <div className="lg:col-span-6 space-y-6">
                     {/* Section Tag */}
                     <div className="flex items-center gap-2">
-                        <span className="w-6 h-[2px] bg-amber-500 inline-block" />
-                        <span className="text-xs font-bold tracking-widest text-amber-500 uppercase">
+                        <span className="w-6 h-[2px] bg-[#8F84E8] inline-block" />
+                        <span className="vdm-label">
                             ABOUT VDIGIMARKS
                         </span>
                     </div>
 
                     {/* Main Headline */}
-                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                    <h1 className="vdm-heading">
                         We Drive Growth. <br />
-                        You Get <span className="text-amber-500">Results.</span>
+                        You Get <em className="accent-serif">Results.</em>
                     </h1>
 
                     {/* Description Paragraph */}
-                    <p className="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                    <p className="vdm-body max-w-2xl">
                         VDigimarks is a performance-focused digital marketing agency specializing in Real Estate Marketing and Marketplace . We help businesses generate qualified leads, increase sales and build a strong digital presence that delivers measurable growth.
                     </p>
 
                     {/* CTA Buttons */}
                     <div className="flex flex-wrap items-center gap-4 pt-2">
-                        <Link to="/contact" className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <Link to="/contact" className="vdm-btn">
                             <span>Book a Free Strategy Call</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={20} />
                         </Link>
 
-                        <button onClick={openAuditModal} className="bg-transparent border border-stone-700 hover:border-amber-500/50 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer">
+                        <button onClick={openAuditModal} className="vdm-btn-outline">
                             Get a Free Marketing Audit
                         </button>
                     </div>

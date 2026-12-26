@@ -13,19 +13,19 @@ export default function Service2H() {
             <div className="max-w-4xl mx-auto text-center relative z-10">
 
                 {/* Top Tagline with side lines */}
-                <div className="flex items-center justify-center space-x-3 text-amber-500 text-xs sm:text-sm tracking-[0.25em] uppercase font-medium mb-4">
-                    <span className="w-8 sm:w-12 h-[1px] bg-amber-500/60"></span>
+                <div className="flex items-center justify-center space-x-3 vdm-label mb-4">
+                    <span className="w-8 sm:w-12 h-[1px] bg-[#8F84E8]/60"></span>
                     <span>WHAT WE DO</span>
-                    <span className="w-8 sm:w-12 h-[1px] bg-amber-500/60"></span>
+                    <span className="w-8 sm:w-12 h-[1px] bg-[#8F84E8]/60"></span>
                 </div>
 
                 {/* Main Heading */}
-                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6">
-                    Our <span className="text-amber-500">Services</span>
+                <h1 className="vdm-heading mb-6">
+                    Our <em className="accent-serif">Services</em>
                 </h1>
 
                 {/* Description Text */}
-                <p className="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                <p className="vdm-body max-w-3xl mx-auto mb-6">
                     End-to-end digital solutions that empower businesses, <br className="hidden sm:inline" />
                     enhance customer experiences, and drive measurable growth.
                 </p>

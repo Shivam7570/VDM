@@ -151,23 +151,21 @@ export default function CompactCaseStudiesHero() {
                         </div>
 
                         {/* Heading */}
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        <h1 className="vdm-heading">
                             Strategies That Perform. <br />
-                            <span className="text-[#f5a623]">Results</span> That Speak.
+                            <em className="accent-serif">Results</em> That Speak.
                         </h1>
 
                         {/* Subtitle */}
-                        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-lg font-normal">
+                        <p className="vdm-body max-w-2xl">
                             Discover how our data-driven marketing strategies help real estate brands generate qualified leads and empower marketplace sellers to scale sales across top platforms.
                         </p>
 
                         {/* Buttons */}
                         <div className="flex flex-wrap items-center gap-3 pt-2">
-
-
-                            <button className="flex items-center space-x-2 bg-slate-900/90 border border-slate-800 hover:border-slate-700 text-white font-bold text-xs px-5 py-3 rounded-lg transition-all active:scale-95 backdrop-blur-md">
+                            <button className="vdm-btn">
                                 <span>Book a Free Strategy Call</span>
-                                <Phone size={14} className="text-[#f5a623]" />
+                                <Phone size={18} />
                             </button>
                         </div>
                     </motion.div>

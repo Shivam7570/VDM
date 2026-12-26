@@ -26,7 +26,7 @@ const InstagramIcon = ({ className }) => (
 
 export default function Footer() {
     return (
-        <footer className="w-full bg-black/65 backdrop-blur-sm text-white pt-12 pb-6 px-6 md:px-12 font-sans border-t border-white/10">
+        <footer className="w-full bg-transparent text-white pt-12 pb-6 px-6 md:px-12 font-sans border-t border-white/10">
             <div className="max-w-7xl mx-auto">
                 {/* Main Content Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
@@ -146,7 +146,7 @@ export default function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-                    <p>© 2026 Vdigimarks. All Rights Reserved.</p>
+                    <span className=''>© 2026 Vdigimarks. All Rights Reserved.</span>
                     <div className="flex items-center gap-6">
                         <Link to="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
                         <Link to="/data-deletion" className="hover:text-gray-300 transition-colors">Data Deletion</Link>

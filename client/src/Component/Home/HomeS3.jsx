@@ -43,23 +43,23 @@ export default function HomeS3() {
     ];
 
     return (
-        <section className="bg-black/35 py-16 px-4 sm:px-6 lg:px-12 font-sans">
+        <section className="bg-transparent py-16 px-4 sm:px-6 lg:px-12 font-sans">
             <div className="max-w-7xl mx-auto text-center">
                 {/* Subtitle */}
-                <p className="text-red-500 font-bold text-xs sm:text-sm tracking-widest uppercase mb-2">
+                <p className="vdm-label mb-3">
                     WHY CHOOSE US
                 </p>
 
                 {/* Main Heading */}
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-                    Marketing That Delivers
+                <h2 className="vdm-h2 mb-5">
+                    Marketing That <em className="accent-serif">Delivers</em>
                 </h2>
 
-                {/* Red Accent Line */}
-                <div className="w-12 h-1 bg-red-500 mx-auto rounded-full mb-6" />
+                {/* Accent Line */}
+                <div className="w-12 h-0.5 bg-[#8F84E8] mx-auto rounded-full mb-6" />
 
                 {/* Description */}
-                <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-16">
+                <p className="vdm-body max-w-3xl mx-auto mb-16">
                     We focus on what matters most – measurable growth. Our strategies are built to
                     increase visibility, generate qualified leads, and maximize sales & ROI.
                 </p>

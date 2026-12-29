@@ -1,38 +1,45 @@
 import { useEffect, useRef } from 'react';
-import { createTargetScene } from '../../three';
+import { useNearViewport } from '../../hooks/useNearViewport';
 
 /**
  * Looping cinematic 3D Target & Dart scene for the Paid Ads & Performance card.
- * Drag horizontally to orbit slightly around the bullseye impact.
+ * Lazily loads Three.js and initializes WebGL only when scrolled near the viewport.
  */
 export default function PaidAdsTarget3D() {
   const containerRef = useRef(null);
+  const isNear = useNearViewport(containerRef);
 
   useEffect(() => {
+    if (!isNear) return undefined;
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) return undefined;
 
-    const canvas = document.createElement('canvas');
-    canvas.className = 'block w-full h-full';
-    container.appendChild(canvas);
-
+    let cancelled = false;
     let controller = null;
-    try {
-      controller = createTargetScene({ container, canvas });
-    } catch {
-      if (canvas.parentNode === container) {
-        container.removeChild(canvas);
-      }
-      return;
-    }
+    let canvas = null;
+
+    import('../../three/paidAdsTarget/createTargetScene')
+      .then(({ createTargetScene }) => {
+        if (cancelled) return;
+        canvas = document.createElement('canvas');
+        canvas.className = 'block w-full h-full';
+        container.appendChild(canvas);
+        controller = createTargetScene({ container, canvas });
+      })
+      .catch(() => {
+        if (canvas && canvas.parentNode === container) {
+          container.removeChild(canvas);
+        }
+      });
 
     return () => {
+      cancelled = true;
       controller?.dispose();
-      if (canvas.parentNode === container) {
+      if (canvas && canvas.parentNode === container) {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [isNear]);
 
   return (
     <div

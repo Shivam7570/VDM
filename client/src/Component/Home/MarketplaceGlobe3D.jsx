@@ -1,38 +1,45 @@
 import { useEffect, useRef } from 'react';
-import { createMarketplaceScene } from '../../three';
+import { useNearViewport } from '../../hooks/useNearViewport';
 
 /**
  * Interactive 3D Marketplace Globe with orbiting shopping/commerce icon tiles.
- * Drag to rotate/tilt the globe or focus and press Left/Right arrow keys.
+ * Lazily loads Three.js and initializes WebGL only when scrolled near the viewport.
  */
 export default function MarketplaceGlobe3D() {
   const containerRef = useRef(null);
+  const isNear = useNearViewport(containerRef);
 
   useEffect(() => {
+    if (!isNear) return undefined;
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) return undefined;
 
-    const canvas = document.createElement('canvas');
-    canvas.className = 'block w-full h-full';
-    container.appendChild(canvas);
-
+    let cancelled = false;
     let controller = null;
-    try {
-      controller = createMarketplaceScene({ container, canvas });
-    } catch {
-      if (canvas.parentNode === container) {
-        container.removeChild(canvas);
-      }
-      return;
-    }
+    let canvas = null;
+
+    import('../../three/marketplaceGlobe/createMarketplaceScene')
+      .then(({ createMarketplaceScene }) => {
+        if (cancelled) return;
+        canvas = document.createElement('canvas');
+        canvas.className = 'block w-full h-full';
+        container.appendChild(canvas);
+        controller = createMarketplaceScene({ container, canvas });
+      })
+      .catch(() => {
+        if (canvas && canvas.parentNode === container) {
+          container.removeChild(canvas);
+        }
+      });
 
     return () => {
+      cancelled = true;
       controller?.dispose();
-      if (canvas.parentNode === container) {
+      if (canvas && canvas.parentNode === container) {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [isNear]);
 
   return (
     <div

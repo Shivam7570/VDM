@@ -28,7 +28,6 @@ import {
     Smartphone,
     Sparkles
 } from "lucide-react";
-import logo from '../../assets/LogoVDM.png';
 import RealEstateCity3D from './RealEstateCity3D';
 import MarketplaceGlobe3D from './MarketplaceGlobe3D';
 import PaidAdsTarget3D from './PaidAdsTarget3D';
@@ -37,9 +36,6 @@ import NewYearHeroBadge from './NewYearHeroBadge';
 
 export default function HomeS() {
     const { openAuditModal } = useAudit();
-    // SPLASH SCREEN STATE
-    const [showSplash, setShowSplash] = useState(true);
-    const [splashFading, setSplashFading] = useState(false);
 
     // AUDIT MODAL & FORM STATES
     const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
@@ -60,22 +56,6 @@ export default function HomeS() {
     const [leads, setLeads] = useState(0);
     const [roasMin, setRoasMin] = useState(0);
     const [roasMax, setRoasMax] = useState(0);
-
-    // HANDLE INTRO SPLASH SCREEN
-    useEffect(() => {
-        const fadeTimer = setTimeout(() => {
-            setSplashFading(true);
-        }, 2200);
-
-        const removeTimer = setTimeout(() => {
-            setShowSplash(false);
-        }, 2800);
-
-        return () => {
-            clearTimeout(fadeTimer);
-            clearTimeout(removeTimer);
-        };
-    }, []);
 
     // HANDLE COUNT-UP ANIMATION
     useEffect(() => {
@@ -158,47 +138,6 @@ export default function HomeS() {
 
     return (
         <div className="min-h-screen text-white font-sans overflow-x-hidden relative bg-transparent">
-
-            {/* INTRO SPLASH SCREEN POPUP */}
-            {showSplash && (
-                <div
-                    className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#020617] transition-all duration-700 ease-in-out ${splashFading ? "opacity-0 scale-105 pointer-events-none" : "opacity-100 scale-100"
-                        }`}
-                >
-                    <div className="absolute w-[350px] h-[350px] bg-amber-500/20 rounded-full blur-[100px] animate-pulse pointer-events-none" />
-
-                    <div className="relative z-10 flex flex-col items-center space-y-6 text-center px-4">
-                        <div className="relative flex items-center justify-center w-28 h-28 rounded-3xl bg-gradient-to-tr from-amber-600 via-orange-500 to-amber-300 p-[2px] shadow-[0_0_50px_rgba(245,158,11,0.35)] animate-bounce">
-                            <div className="w-full h-full bg-[#030712] rounded-[22px] flex items-center justify-center p-4">
-                                <img
-                                    src={logo}
-                                    alt="VDG Logo"
-                                    className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="space-y-2">
-                            <p
-                                className="text-xl sm:text-2xl italic tracking-tight text-[#E8CFA0]"
-                                style={{ fontFamily: 'var(--font-serif-accent)' }}
-                            >
-                                Happy New Year 2027
-                            </p>
-                            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                                VDIGIMARKS
-                            </h2>
-                            <p className="text-xs sm:text-sm font-semibold tracking-widest text-amber-400 uppercase">
-                                Performance Marketing & Growth
-                            </p>
-                        </div>
-
-                        <div className="w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-4">
-                            <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full animate-[splashProgress_2s_ease-in-out_forwards]" />
-                        </div>
-                    </div>
-                </div>
-            )}
 
             {/* REQUEST MARKETING AUDIT MODAL */}
             {isAuditModalOpen && (
@@ -334,11 +273,6 @@ export default function HomeS() {
 
             {/* ANIMATION STYLES */}
             <style>{`
-                @keyframes splashProgress {
-                    0% { width: 0%; }
-                    100% { width: 100%; }
-                }
-
                 @keyframes oceanMovement {
                     0% { background-position: 0% 50%; }
                     50% { background-position: 100% 50%; }

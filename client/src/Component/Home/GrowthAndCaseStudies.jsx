@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { createShowcaseScene } from "../../three";
+import { useNearViewport } from "../../hooks/useNearViewport";
 
 const SCROLL_STEP_VH = 55; // vertical scroll runway per case study
 
@@ -165,8 +165,13 @@ export default function GrowthAndCaseStudies() {
     const containerRef = useRef(null);
     const canvasRef = useRef(null);
     const sceneRef = useRef(null);
-
     const item = CASES[active];
+    const itemRef = useRef(item);
+    const isNear = useNearViewport(scrollSectionRef, "400px 0px");
+
+    useEffect(() => {
+        itemRef.current = item;
+    }, [item]);
 
     const scrollToCase = useCallback((index) => {
         const clamped = (index + CASES.length) % CASES.length;
@@ -216,17 +221,30 @@ export default function GrowthAndCaseStudies() {
     }, []);
 
     useEffect(() => {
-        try {
-            sceneRef.current = createShowcaseScene({ container: containerRef.current, canvas: canvasRef.current });
-        } catch (error) {
-            console.warn("3D stage could not start", error);
-            queueMicrotask(() => setNo3D(true));
-        }
+        if (!isNear) return undefined;
+        let cancelled = false;
+
+        import("../../three/caseStudies/createShowcaseScene")
+            .then(({ createShowcaseScene }) => {
+                if (cancelled || !containerRef.current || !canvasRef.current) return;
+                const controller = createShowcaseScene({
+                    container: containerRef.current,
+                    canvas: canvasRef.current,
+                });
+                sceneRef.current = controller;
+                controller.show(itemRef.current.model, itemRef.current.accent);
+            })
+            .catch((error) => {
+                console.warn("3D stage could not start", error);
+                if (!cancelled) setNo3D(true);
+            });
+
         return () => {
+            cancelled = true;
             sceneRef.current?.dispose();
             sceneRef.current = null;
         };
-    }, []);
+    }, [isNear]);
 
     useEffect(() => {
         sceneRef.current?.show(item.model, item.accent);

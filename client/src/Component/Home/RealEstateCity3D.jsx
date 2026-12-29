@@ -1,40 +1,46 @@
 import { useEffect, useRef } from 'react';
-import { createCityScene } from '../../three';
+import { useNearViewport } from '../../hooks/useNearViewport';
 
 /**
  * Interactive dusk skyline 3D scene for the Real Estate Marketing card.
- * Assembles itself on scroll, cycles LED ad slides, streams leads to the hero tower,
- * and shows floating tags ("New lead", "AI replied", "Visit booked").
+ * Lazily loads Three.js and initializes WebGL only when scrolled near the viewport.
  */
 export default function RealEstateCity3D() {
   const containerRef = useRef(null);
+  const isNear = useNearViewport(containerRef);
 
   useEffect(() => {
+    if (!isNear) return undefined;
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) return undefined;
 
-    const canvas = document.createElement('canvas');
-    canvas.className = 'block w-full h-full';
-    container.appendChild(canvas);
-
+    let cancelled = false;
     let controller = null;
-    try {
-      controller = createCityScene({ container, canvas });
-    } catch (error) {
-      console.warn('3D city scene could not start', error);
-      if (canvas.parentNode === container) {
-        container.removeChild(canvas);
-      }
-      return;
-    }
+    let canvas = null;
+
+    import('../../three/realEstateCity/createCityScene')
+      .then(({ createCityScene }) => {
+        if (cancelled) return;
+        canvas = document.createElement('canvas');
+        canvas.className = 'block w-full h-full';
+        container.appendChild(canvas);
+        controller = createCityScene({ container, canvas });
+      })
+      .catch((error) => {
+        console.warn('3D city scene could not start', error);
+        if (canvas && canvas.parentNode === container) {
+          container.removeChild(canvas);
+        }
+      });
 
     return () => {
+      cancelled = true;
       controller?.dispose();
-      if (canvas.parentNode === container) {
+      if (canvas && canvas.parentNode === container) {
         container.removeChild(canvas);
       }
     };
-  }, []);
+  }, [isNear]);
 
   return (
     <div

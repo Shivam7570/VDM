@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { createExpertiseScene } from '../../three';
+import { useNearViewport } from '../../hooks/useNearViewport';
 import './HomeS2.css';
 
 const EXPERTISE_ITEMS = [
@@ -28,36 +28,55 @@ const EXPERTISE_STATS = [
 export default function HomeS2() {
   const rootRef = useRef(null);
   const sceneRef = useRef(null);
+  const activeIndexRef = useRef(1);
   const [activeIndex, setActiveIndex] = useState(1);
+  const isNear = useNearViewport(rootRef, '350px 0px');
 
   useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (!isNear) return undefined;
     const root = rootRef.current;
-    if (!root) return;
+    if (!root) return undefined;
 
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute(
-      'aria-label',
-      '3D scene with buildings, a laptop and a search chart, joined by a glowing line to a target'
-    );
-    root.insertBefore(canvas, root.firstChild);
+    let cancelled = false;
+    let canvas = null;
+    let controller = null;
 
-    const controller = createExpertiseScene({
-      root,
-      canvas,
-      initialActive: 1,
-      onSelectStation: (index) => setActiveIndex(index),
-    });
-    sceneRef.current = controller;
+    import('../../three/expertise/createExpertiseScene')
+      .then(({ createExpertiseScene }) => {
+        if (cancelled) return;
+        canvas = document.createElement('canvas');
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute(
+          'aria-label',
+          '3D scene with buildings, a laptop and a search chart, joined by a glowing line to a target'
+        );
+        root.insertBefore(canvas, root.firstChild);
+
+        controller = createExpertiseScene({
+          root,
+          canvas,
+          initialActive: activeIndexRef.current,
+          onSelectStation: (index) => setActiveIndex(index),
+        });
+        sceneRef.current = controller;
+      })
+      .catch((error) => {
+        console.warn('3D expertise scene could not start', error);
+      });
 
     return () => {
-      controller.dispose();
+      cancelled = true;
+      controller?.dispose();
       sceneRef.current = null;
-      if (canvas.parentNode === root) {
+      if (canvas && canvas.parentNode === root) {
         root.removeChild(canvas);
       }
     };
-  }, []);
+  }, [isNear]);
 
   const handleSelect = (index) => {
     setActiveIndex(index);

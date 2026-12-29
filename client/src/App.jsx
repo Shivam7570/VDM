@@ -15,11 +15,13 @@ import AISolution from './Component/AISolution'
 import PrivacyPolicy from './Component/PrivacyPolicy'
 import DataDeletion from './Component/DataDeletion'
 import ScrollStoryScene from './Component/ScrollStoryScene'
+import NewYearCelebration from './Component/NewYearCelebration'
 
 function App() {
   return (
     <AuditProvider>
       <ScrollStoryScene />
+      <NewYearCelebration />
       <div className="relative z-10 min-h-screen">
         <Navbar />
         <Routes>

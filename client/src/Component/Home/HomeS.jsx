@@ -33,6 +33,7 @@ import RealEstateCity3D from './RealEstateCity3D';
 import MarketplaceGlobe3D from './MarketplaceGlobe3D';
 import PaidAdsTarget3D from './PaidAdsTarget3D';
 import AICoreScene from './AICoreScene';
+import NewYearHeroBadge from './NewYearHeroBadge';
 
 export default function HomeS() {
     const { openAuditModal } = useAudit();
@@ -178,6 +179,12 @@ export default function HomeS() {
                         </div>
 
                         <div className="space-y-2">
+                            <p
+                                className="text-xl sm:text-2xl italic tracking-tight text-[#E8CFA0]"
+                                style={{ fontFamily: 'var(--font-serif-accent)' }}
+                            >
+                                Happy New Year 2027
+                            </p>
                             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                                 VDIGIMARKS
                             </h2>
@@ -406,6 +413,7 @@ export default function HomeS() {
 
                         {/* HERO HEADING */}
                         <div className="space-y-3 sm:space-y-4">
+                            <NewYearHeroBadge />
                             <h1 className="vdm-heading">
                                 Performance <br />
                                 Marketing <br />
